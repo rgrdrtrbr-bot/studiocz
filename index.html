@@ -3,1157 +3,1318 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Especial de Natal | Studio CZ Personalizados Santiago - RS</title>
-    <meta name="description" content="Presentes de Natal, Amigo Secreto e Brindes de Fim de Ano na Studio CZ Personalizados em Santiago RS. Cuias a laser, canecas, quadros afetivos e kits natalinos.">
+    <title>Studio CZ Personalizados | Especial de Natal, Brindes & Presentes</title>
+    <meta name="description" content="Studio CZ Personalizados - Presentes de Natal, Amigo Secreto, Brindes Corporativos, Canecas, Cuias e Kits em MDF no Rio Grande do Sul.">
     
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Alpine.js CDN -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
                     colors: {
                         natal: {
                             red: '#991B1B',
-                            redBright: '#DC2626',
                             redDark: '#7F1D1D',
+                            redBright: '#DC2626',
+                            green: '#064E3B',
+                            greenMid: '#047857',
                             gold: '#D97706',
                             goldLight: '#FBBF24',
-                            goldGlow: '#FEF08A',
-                            emerald: '#065F46',
-                            emeraldLight: '#059669',
                             cream: '#FFFBEB',
+                        },
+                        studio: {
                             navy: '#0F172A',
-                            cardBg: '#FFFFFF'
+                            orange: '#EA580C',
                         }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Outfit', 'sans-serif'],
-                        festive: ['Cinzel', 'serif']
                     }
                 }
             }
         }
     </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
-        /* Efeito de Vidro Luxuoso Natalino */
-        .glass-header {
-            background: rgba(127, 29, 29, 0.95);
-            backdrop-filter: blur(12px);
+        @keyframes snowfall {
+            0% { transform: translateY(-10vh) translateX(0); opacity: 0.85; }
+            50% { transform: translateY(45vh) translateX(15px); opacity: 0.6; }
+            100% { transform: translateY(100vh) translateX(-10px); opacity: 0; }
         }
-        .hero-festive {
-            background: radial-gradient(circle at top right, rgba(217, 119, 6, 0.25), transparent 50%),
-                        linear-gradient(135deg, #7F1D1D 0%, #0F172A 100%);
-        }
-        .gold-glow {
-            box-shadow: 0 10px 30px -5px rgba(217, 119, 6, 0.4);
-        }
-        .red-glow {
-            box-shadow: 0 10px 30px -5px rgba(220, 38, 38, 0.4);
-        }
-
-        /* Gradiente Oficial e Brilhante do Instagram */
-        .bg-instagram-official {
-            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-        }
-        .ig-glow {
-            box-shadow: 0 8px 25px -4px rgba(214, 36, 159, 0.5);
-        }
-
-        /* Animação suave de Neve caindo */
         .snowflake {
             position: fixed;
             top: -10px;
-            z-index: 9999;
-            color: #FFF;
+            color: #ffffff;
             user-select: none;
             pointer-events: none;
-            animation-name: fall, shake;
-            animation-duration: 10s, 3s;
-            animation-timing-function: linear, ease-in-out;
-            animation-iteration-count: infinite, infinite;
-            animation-play-state: running, running;
-            opacity: 0.8;
+            z-index: 40;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
         }
-        @keyframes fall {
-            0% { top: -10%; }
-            100% { top: 100%; }
+        @keyframes floatNote {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(6deg); }
         }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            50% { transform: translateX(80px); }
+        .music-pulse {
+            animation: floatNote 1.4s ease-in-out infinite;
         }
-        .snowflake:nth-of-type(1) { left: 10%; animation-delay: 0s, 0s; }
-        .snowflake:nth-of-type(2) { left: 20%; animation-delay: 2s, 0.5s; }
-        .snowflake:nth-of-type(3) { left: 35%; animation-delay: 4s, 1s; }
-        .snowflake:nth-of-type(4) { left: 50%; animation-delay: 1s, 2s; }
-        .snowflake:nth-of-type(5) { left: 65%; animation-delay: 3s, 1.5s; }
-        .snowflake:nth-of-type(6) { left: 80%; animation-delay: 5s, 0.2s; }
-        .snowflake:nth-of-type(7) { left: 90%; animation-delay: 2.5s, 1s; }
+        .gold-glow {
+            box-shadow: 0 0 28px rgba(251, 191, 36, 0.35);
+        }
+        [x-cloak] { display: none !important; }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-800 font-sans antialiased selection:bg-natal-gold selection:text-white"
+<body class="bg-natal-cream text-slate-800 font-sans antialiased selection:bg-natal-red selection:text-white relative overflow-x-hidden"
       x-data="studioNatalApp()">
 
-    <!-- EFEITO DE NEVE NATALINA SUTIL -->
-    <div class="snowflake">❄</div>
-    <div class="snowflake">❅</div>
-    <div class="snowflake">❆</div>
-    <div class="snowflake">❄</div>
-    <div class="snowflake">❅</div>
-    <div class="snowflake">❆</div>
-    <div class="snowflake">❄</div>
+    <!-- Flocos de neve decorativos -->
+    <div aria-hidden="true">
+        <span class="snowflake text-sm" style="left: 6%; animation-duration: 13s; animation-delay: 0s;">*</span>
+        <span class="snowflake text-xs" style="left: 22%; animation-duration: 16s; animation-delay: 2s;">+</span>
+        <span class="snowflake text-base" style="left: 39%; animation-duration: 12s; animation-delay: 4s;">*</span>
+        <span class="snowflake text-xs" style="left: 58%; animation-duration: 15s; animation-delay: 1s;">+</span>
+        <span class="snowflake text-sm" style="left: 76%; animation-duration: 14s; animation-delay: 3s;">*</span>
+        <span class="snowflake text-xs" style="left: 91%; animation-duration: 17s; animation-delay: 5s;">+</span>
+    </div>
 
-    <!-- TOPBAR NATALINA DE ALERTA DE ENCOMENDAS -->
-    <div class="bg-gradient-to-r from-natal-redDark via-natal-red to-natal-emerald text-white text-xs py-2.5 px-4 sm:px-8 border-b border-natal-gold/30">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-            <div class="flex items-center gap-2 font-medium flex-wrap justify-center sm:justify-start">
-                <span class="inline-flex items-center gap-1.5 font-bold text-natal-goldLight">
-                    <span>🎄</span> ESPECIAL DE NATAL & FIM DE ANO
-                </span>
-                <span class="hidden md:inline text-white/40">•</span>
-                <span class="text-white/90">Santiago RS — Onde a magia dos presentes ganha vida!</span>
+    <!-- BARRA DE AVISO NATALINO + CONTAGEM REGRESSIVA + CONTROLE MUSICAL -->
+    <div class="bg-gradient-to-r from-natal-redDark via-natal-red to-natal-redDark text-white py-2.5 px-4 border-b border-natal-gold/40 relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 font-semibold text-center sm:text-left">
+                <i data-lucide="sparkles" class="w-4 h-4 text-natal-goldLight shrink-0"></i>
+                <span>Especial de Natal Studio CZ: <strong class="text-natal-goldLight">Presentes personalizados, gravação a laser e brindes corporativos!</strong></span>
             </div>
+            
+            <div class="flex items-center gap-3 flex-wrap justify-center">
+                <!-- Contagem Regressiva -->
+                <div class="flex items-center gap-1.5 bg-black/30 px-3 py-1 rounded-full border border-natal-gold/30 text-[11px] font-bold">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-natal-goldLight"></i>
+                    <span class="text-natal-goldLight">Natal em:</span>
+                    <span x-text="countdown.days + 'd'"></span> :
+                    <span x-text="countdown.hours + 'h'"></span> :
+                    <span x-text="countdown.minutes + 'm'"></span> :
+                    <span x-text="countdown.seconds + 's'"></span>
+                </div>
 
-            <div class="flex items-center gap-4">
-                <!-- Controle de Música Natalina Instrumental -->
-                <button @click="toggleMusic()" 
-                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold transition-all duration-300 shadow-md border"
-                        :class="isMusicPlaying ? 'bg-amber-400 text-slate-950 border-yellow-200 animate-pulse' : 'bg-slate-800/80 text-amber-300 border-amber-400/40 hover:bg-slate-700'">
-                    <i data-lucide="music" class="w-3.5 h-3.5"></i>
-                    <span x-text="isMusicPlaying ? '🎵 Música Natalina (Tocando)' : '🎵 Ouvir Trilha de Natal'"></span>
+                <!-- Botão Trilha Sonora Natalina (Web Audio API) -->
+                <button @click="toggleChristmasMusic()" 
+                        class="flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-extrabold transition-all shadow cursor-pointer"
+                        :class="isMusicPlaying ? 'bg-natal-gold text-slate-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/25'">
+                    <i :data-lucide="isMusicPlaying ? 'volume-2' : 'music'" class="w-3.5 h-3.5" :class="isMusicPlaying ? 'music-pulse' : ''"></i>
+                    <span x-text="isMusicPlaying ? 'Pausar Natal' : 'Tocar Música de Natal'"></span>
                 </button>
-
-                <!-- Status da Loja Física -->
-                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wide"
-                      :class="isOpenNow ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-300 border border-amber-400/40'">
-                    <span class="w-2 h-2 rounded-full" :class="isOpenNow ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'"></span>
-                    <span x-text="isOpenNow ? 'LOJA ABERTA AGORA' : 'FECHADO NO MOMENTO'"></span>
-                </span>
-                <span class="hidden lg:inline text-slate-300 text-[11px]">Rua dos Poetas, 1166</span>
             </div>
         </div>
     </div>
 
-    <!-- HEADER PRINCIPAL NATALINO -->
-    <header class="sticky top-0 z-40 glass-header border-b border-natal-gold/20 shadow-2xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
-            
-            <!-- LOGO BRAND COM DECORAÇÃO NATALINA -->
+    <!-- WIDGET FLUTUANTE DE MÚSICA DE NATAL (CANTO INFERIOR ESQUERDO) -->
+    <div class="fixed bottom-5 left-5 z-50 flex items-center gap-2 bg-slate-950/95 backdrop-blur-md text-white px-3.5 py-2.5 rounded-2xl border border-natal-gold/50 shadow-2xl">
+        <button @click="toggleChristmasMusic()" 
+                class="flex items-center gap-2 text-xs font-extrabold px-3 py-1.5 rounded-xl transition-all"
+                :class="isMusicPlaying ? 'bg-natal-gold text-slate-950' : 'bg-natal-red hover:bg-natal-redBright text-white'">
+            <i :data-lucide="isMusicPlaying ? 'pause' : 'play'" class="w-3.5 h-3.5"></i>
+            <span x-text="isMusicPlaying ? 'Pausar Natal' : 'Tocar Música de Natal'"></span>
+        </button>
+
+        <div x-show="isMusicPlaying" x-transition class="hidden sm:flex items-center gap-2 pl-1">
+            <button @click="switchMelody()" class="text-[11px] font-bold text-natal-goldLight hover:underline px-2 py-1 rounded bg-white/10" title="Alternar Melodia">
+                <span x-text="currentMelody === 'jingle' ? 'Jingle Bells' : 'Noite Feliz'"></span>
+            </button>
+            <input type="range" min="0.01" max="0.15" step="0.01" x-model="musicVolume"
+                   class="w-16 accent-amber-400 cursor-pointer" aria-label="Volume da música de Natal">
+        </div>
+    </div>
+
+    <!-- HEADER / NAVEGAÇÃO PRINCIPAL -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-natal-gold/20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 group">
-                <div class="relative">
-                    <div class="w-12 h-12 rounded-xl bg-white p-1 shadow-xl group-hover:scale-105 transition-transform border border-natal-gold/50">
-                        <img src="logomarcastudiocz.jpg" 
-                             onerror="this.onerror=null;this.src='https://placehold.co/200x200/991B1B/FBBF24?text=Studio+CZ'" 
-                             alt="Logo Studio CZ Santiago" class="w-full h-full object-contain">
-                    </div>
-                    <!-- Touca de Noel em Miniatura -->
-                    <span class="absolute -top-2 -left-2 text-base">🎅</span>
+                <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-natal-gold shadow-md bg-slate-900 flex items-center justify-center">
+                    <img src="logomarcastudiocz.jpg" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/200x200/991B1B/FBBF24?text=CZ'" 
+                         alt="Logo Studio CZ" class="w-full h-full object-cover">
                 </div>
                 <div>
-                    <span class="font-heading font-extrabold text-xl text-white tracking-tight leading-none block">
-                        Studio <span class="text-natal-goldLight">CZ</span>
+                    <span class="font-heading font-extrabold text-xl tracking-tight text-slate-900 block leading-none">
+                        Studio <span class="text-natal-red">CZ</span>
                     </span>
-                    <span class="text-[10px] uppercase font-bold tracking-widest text-emerald-300 block mt-0.5">
-                        Edição Encantada de Natal 🎄✨
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-natal-gold block mt-1">
+                        Personalizados • Santiago - RS
                     </span>
                 </div>
             </a>
 
-            <!-- NAV LINKS DESKTOP -->
-            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-100">
-                <a href="#hero" class="hover:text-natal-goldLight transition-colors">Início</a>
-                <a href="#experiencia" class="hover:text-natal-goldLight transition-colors">Magia da Loja</a>
-                <a href="#carrossel" class="hover:text-natal-goldLight transition-colors">Destaques</a>
-                <a href="#produtos" class="hover:text-natal-goldLight transition-colors">Mostruário</a>
-                <a href="#simulador" class="hover:text-natal-goldLight transition-colors">Montar Presente</a>
-                <a href="#localizacao" class="hover:text-natal-goldLight transition-colors">Contato</a>
+            <!-- Menu Desktop -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
+                <a href="#tour" class="hover:text-natal-red transition-colors">Bastidores</a>
+                <a href="#cofres" class="hover:text-natal-red transition-colors flex items-center gap-1.5 text-natal-red">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Cofres Especiais</span>
+                </a>
+                <a href="#produtos" class="hover:text-natal-red transition-colors">Catálogo Completo</a>
+                <a href="#simulador" class="hover:text-natal-red transition-colors">Montar Pedido</a>
+                <a href="#localizacao" class="hover:text-natal-red transition-colors">Onde Estamos</a>
             </nav>
 
-            <!-- CTA WHATSAPP & INSTAGRAM HEADER ORIGINAL -->
-            <div class="hidden sm:flex items-center gap-3.5">
-                <!-- Ícone Oficial Original do Instagram com Cores Reais e Brilho High-End -->
-                <a href="https://www.instagram.com/studiozpersonalizados_/" target="_blank" rel="noopener noreferrer"
-                   title="Siga a Studio CZ no Instagram @studiozpersonalizados_"
-                   class="w-11 h-11 rounded-2xl bg-instagram-official text-white flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 border-2 border-white/60 ig-glow">
-                    <svg class="w-6 h-6 fill-current text-white drop-shadow-md" viewBox="0 0 24 24">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
+            <div class="flex items-center gap-3">
+                <a :href="getWhatsAppLink('Olá Studio CZ! Vim pelo site e quero fazer um orçamento de personalizados.')" target="_blank"
+                   class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition-all hover:scale-105">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Pedir no WhatsApp</span>
                 </a>
-
-                <a :href="getWhatsAppLink('Olá Studio CZ! Quero ver o catálogo de Natal e fazer um pedido.')" target="_blank"
-                   class="bg-gradient-to-r from-natal-gold to-amber-500 hover:from-amber-500 hover:to-natal-gold text-slate-950 px-5 py-2.5 rounded-xl font-extrabold text-sm shadow-xl transition-all duration-200 flex items-center gap-2 gold-glow border border-yellow-200">
-                    <i data-lucide="gift" class="w-4 h-4 text-slate-950"></i>
-                    <span>Encomendar no WhatsApp</span>
-                </a>
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-800">
+                    <i :data-lucide="mobileMenuOpen ? 'x' : 'menu'" class="w-5 h-5"></i>
+                </button>
             </div>
-
-            <!-- MOBILE MENU BUTTON -->
-            <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white p-2 focus:outline-none">
-                <i data-lucide="menu" x-show="!mobileMenuOpen" class="w-6 h-6"></i>
-                <i data-lucide="x" x-show="mobileMenuOpen" class="w-6 h-6"></i>
-            </button>
         </div>
 
-        <!-- MOBILE MENU DROPDOWN -->
-        <div x-show="mobileMenuOpen" x-transition class="lg:hidden bg-natal-redDark border-t border-natal-gold/30 px-6 py-4 space-y-3">
-            <a href="#hero" @click="mobileMenuOpen = false" class="block text-white hover:text-natal-goldLight py-1.5 font-medium">✨ Início Natalino</a>
-            <a href="#experiencia" @click="mobileMenuOpen = false" class="block text-white hover:text-natal-goldLight py-1.5 font-medium">🎬 Vídeos do Ateliê</a>
-            <a href="#carrossel" @click="mobileMenuOpen = false" class="block text-white hover:text-natal-goldLight py-1.5 font-medium">🎁 Kits de Natal & Destaques</a>
-            <a href="#produtos" @click="mobileMenuOpen = false" class="block text-white hover:text-natal-goldLight py-1.5 font-medium">🛍️ Mostruário Natalino</a>
-            <a href="#simulador" @click="mobileMenuOpen = false" class="block text-white hover:text-natal-goldLight py-1.5 font-medium">🎅 Montar Pedido de Natal</a>
-            <a href="#localizacao" @click="mobileMenuOpen = false" class="block text-white hover:text-natal-goldLight py-1.5 font-medium">📍 Loja Física Santiago RS</a>
-            
-            <a href="https://www.instagram.com/studiozpersonalizados_/" target="_blank" class="flex items-center justify-center gap-2 bg-instagram-official text-white font-extrabold py-2.5 rounded-xl text-xs shadow-md border border-white/40">
-                <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                </svg>
-                <span>Siga @studiozpersonalizados_</span>
+        <!-- Menu Mobile -->
+        <div x-show="mobileMenuOpen" x-transition class="lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 shadow-xl">
+            <a @click="mobileMenuOpen = false" href="#tour" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-natal-cream">
+                <i data-lucide="video" class="w-4 h-4 text-natal-red"></i> Bastidores & Tour
             </a>
-
-            <button @click="toggleMusic()" class="w-full text-center bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs mb-2 shadow-md">
-                <span x-text="isMusicPlaying ? '⏸️ Pausar Música Natalina' : '🎵 Tocar Música Instrumental de Natal'"></span>
-            </button>
-            <a :href="getWhatsAppLink('Olá! Gostaria de consultar prazos de entrega para o Natal.')" target="_blank"
-               class="block text-center bg-natal-gold text-slate-950 font-extrabold py-3 rounded-xl shadow-lg">
-               Chamar no WhatsApp de Natal 🎄
+            <a @click="mobileMenuOpen = false" href="#cofres" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-natal-red bg-natal-cream">
+                <i data-lucide="lock" class="w-4 h-4"></i> Cofres de Presentes
+            </a>
+            <a @click="mobileMenuOpen = false" href="#produtos" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-natal-cream">
+                <i data-lucide="gift" class="w-4 h-4 text-natal-red"></i> Catálogo Completo
+            </a>
+            <a @click="mobileMenuOpen = false" href="#simulador" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-natal-cream">
+                <i data-lucide="sparkles" class="w-4 h-4 text-natal-red"></i> Montar Orçamento
+            </a>
+            <a @click="mobileMenuOpen = false" href="#localizacao" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-natal-cream">
+                <i data-lucide="map-pin" class="w-4 h-4 text-natal-red"></i> Onde Estamos & Mapa
             </a>
         </div>
     </header>
 
-    <!-- HERO SECTION NATALINA COM DECORAÇÃO DA FACHADA E LOGO DA LOJA -->
-    <section id="hero" class="relative hero-festive text-white overflow-hidden py-16 lg:py-24 border-b border-natal-gold/20">
-        <!-- Luzes e brilhos festivos de fundo -->
-        <div class="absolute -top-32 -right-32 w-96 h-96 bg-natal-gold/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-natal-red/30 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+    <!-- HERO SECTION NATALINA -->
+    <section class="relative bg-gradient-to-br from-slate-950 via-natal-redDark to-natal-green text-white py-14 sm:py-20 overflow-hidden border-b-4 border-natal-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
             <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                
-                <!-- Tag Natalina -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-natal-redDark/80 border border-natal-gold/40 text-natal-goldLight text-xs font-bold uppercase tracking-wider shadow-lg">
-                    <span>✨</span> ATELIÊ NATALINO SANTIAGO RS • RUA DOS POETAS 1166
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-natal-gold/20 border border-natal-gold/50 text-natal-goldLight text-xs font-extrabold uppercase tracking-wider">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    <span>Presentes Únicos • Gravação a Laser • Sublimação</span>
                 </div>
-
-                <h1 class="font-festive font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-tight">
-                    Transformamos afeto em <span class="text-transparent bg-clip-text bg-gradient-to-r from-natal-goldLight via-amber-200 to-yellow-400">presentes inesquecíveis</span> para o seu Natal.
+                
+                <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight">
+                    Transformamos sentimentos em <span class="text-natal-goldLight">presentes inesquecíveis.</span>
                 </h1>
-
-                <p class="text-slate-200 text-base sm:text-lg max-w-2xl font-light leading-relaxed mx-auto lg:mx-0">
-                    Quadros afetivos, cuias de chimarrão gravadas a laser, taças celebrativas, canecas para Amigo Secreto e mimos corporativos produzidos com carinho no coração de Santiago RS.
+                
+                <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    De bolas de Natal com foto e canecas temáticas a kits de luxo em MDF, cuias gravadas a laser e brindes corporativos para sua empresa.
                 </p>
 
-                <!-- CONTADOR REGRESSIVO PARA O NATAL -->
-                <div class="bg-black/40 backdrop-blur-md border border-natal-gold/40 rounded-2xl p-4 max-w-lg mx-auto lg:mx-0">
-                    <span class="text-xs font-extrabold uppercase tracking-widest text-natal-goldLight block text-center lg:text-left mb-2">
-                        ⏰ Garanta seus presentes de Natal sem filas:
-                    </span>
-                    <div class="grid grid-cols-4 gap-2 text-center">
-                        <div class="bg-natal-redDark/80 border border-natal-gold/30 rounded-xl p-2">
-                            <span class="font-heading font-extrabold text-xl sm:text-2xl text-white block" x-text="countdown.days">00</span>
-                            <span class="text-[10px] text-slate-300 font-bold uppercase">Dias</span>
-                        </div>
-                        <div class="bg-natal-redDark/80 border border-natal-gold/30 rounded-xl p-2">
-                            <span class="font-heading font-extrabold text-xl sm:text-2xl text-white block" x-text="countdown.hours">00</span>
-                            <span class="text-[10px] text-slate-300 font-bold uppercase">Horas</span>
-                        </div>
-                        <div class="bg-natal-redDark/80 border border-natal-gold/30 rounded-xl p-2">
-                            <span class="font-heading font-extrabold text-xl sm:text-2xl text-white block" x-text="countdown.minutes">00</span>
-                            <span class="text-[10px] text-slate-300 font-bold uppercase">Min</span>
-                        </div>
-                        <div class="bg-natal-redDark/80 border border-natal-gold/30 rounded-xl p-2">
-                            <span class="font-heading font-extrabold text-xl sm:text-2xl text-white block" x-text="countdown.seconds">00</span>
-                            <span class="text-[10px] text-slate-300 font-bold uppercase">Seg</span>
-                        </div>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#cofres" class="w-full sm:w-auto bg-gradient-to-r from-natal-gold to-amber-500 hover:from-amber-500 hover:to-natal-gold text-slate-950 font-extrabold px-7 py-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl gold-glow transition-transform hover:scale-105">
+                        <i data-lucide="unlock" class="w-5 h-5"></i>
+                        <span>Abrir Cofres de Presentes</span>
+                    </a>
+                    <a href="#produtos" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/25 font-bold px-7 py-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="grid" class="w-5 h-5"></i>
+                        <span>Ver Todas as Fotos & Vídeos</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+                    <div>
+                        <span class="font-heading font-extrabold text-lg sm:text-xl text-natal-goldLight block">Sublimação HD</span>
+                        <span class="text-[11px] text-slate-300">Cores Vivas e Duráveis</span>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-lg sm:text-xl text-natal-goldLight block">Sob Medida</span>
+                        <span class="text-[11px] text-slate-300">Kits & Presentes Únicos</span>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-lg sm:text-xl text-natal-goldLight block">Laser 360°</span>
+                        <span class="text-[11px] text-slate-300">Acabamento Permanente</span>
                     </div>
                 </div>
-
-                <!-- CTAs de Ação -->
-                <div class="pt-2 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-                    <a :href="getWhatsAppLink('Olá Studio CZ! Quero encomendar meu presente de Natal agora!')" target="_blank"
-                       class="bg-gradient-to-r from-emerald-600 to-natal-emerald hover:from-emerald-500 hover:to-emerald-600 text-white px-8 py-4 rounded-xl font-bold text-base shadow-2xl transition-all duration-200 flex items-center justify-center gap-3 red-glow transform hover:-translate-y-0.5 border border-emerald-400">
-                        <i data-lucide="message-circle" class="w-5 h-5"></i>
-                        <span>Fazer Encomenda no WhatsApp</span>
-                    </a>
-                    <a href="#experiencia"
-                       class="bg-white/10 hover:bg-white/20 text-white border border-natal-gold/50 px-7 py-4 rounded-xl font-semibold text-base transition-all duration-200 flex items-center justify-center gap-2 backdrop-blur-md">
-                        <span>Conhecer a Loja em Vídeo</span>
-                        <i data-lucide="film" class="w-4 h-4 text-natal-goldLight"></i>
-                    </a>
-                </div>
-
             </div>
 
-            <!-- COMPOSIÇÃO INTERATIVA DE IMAGENS COM TROCA INSTANTÂNEA AO CLIQUE -->
-            <div class="lg:col-span-5 relative" x-data="{
-                heroMain: { src: 'IMG_2397.jpg', tag: '📍 Fachada Principal Santiago RS', desc: 'Rua dos Poetas, 1166 - Nossa Loja Física e Equipe' },
-                thumbnails: [
-                    { src: 'IMG_2519.jpg', tag: '🎁 Kit Afetivo Executivo', desc: 'Caderno Personalizado + Caneca com Foto' },
-                    { src: 'IMG_2377.jpg', tag: '🪵 Cuias & Copos a Laser', desc: 'Copos térmicos Bruttis e Garrafas Heineken' },
-                    { src: 'IMG_2576.jpg', tag: '✨ Garrafa Térmica Estilizada', desc: 'Personalização Exclusiva Cecy' }
-                ],
-                selectImage(index) {
-                    const temp = this.heroMain;
-                    this.heroMain = this.thumbnails[index];
-                    this.thumbnails[index] = temp;
-                }
-            }">
-                <div class="relative mx-auto max-w-md lg:max-w-none space-y-4">
-                    <div class="absolute -inset-2 bg-gradient-to-r from-natal-gold via-amber-400 to-natal-red rounded-3xl blur-lg opacity-70 animate-pulse"></div>
-                    
-                    <!-- IMAGEM PRINCIPAL EM DESTAQUE -->
-                    <div class="relative bg-slate-950 border-2 border-natal-goldLight rounded-3xl p-3.5 shadow-2xl overflow-hidden group gold-glow transition-all duration-300">
-                        <div class="w-full h-[360px] sm:h-[400px] bg-slate-900/90 rounded-2xl flex items-center justify-center p-2 border border-natal-gold/30">
-                            <img :src="heroMain.src" 
-                                 @error="$el.src='https://placehold.co/600x400/7F1D1D/FBBF24?text=Studio+CZ+Santiago'" 
-                                 :alt="heroMain.tag" 
-                                 class="w-full h-full object-contain rounded-xl transition-all duration-500 transform group-hover:scale-102">
+            <!-- Card Visual Destaque Hero (Com Foto Real e Alternância) -->
+            <div class="lg:col-span-5">
+                <div class="bg-slate-900/90 backdrop-blur-md p-4 rounded-3xl border-2 border-natal-gold/60 shadow-2xl space-y-4">
+                    <div class="relative h-80 sm:h-96 rounded-2xl overflow-hidden bg-slate-950 flex items-center justify-center cursor-pointer group"
+                         @click="openModal({ type: 'image', src: getMediaUrl('WhatsApp Image 2026-11-23 at 10.42.08 PM (1).jpeg'), title: 'Bola de Natal Personalizada com Foto & Neve', description: 'Esfera acrílica personalizada com foto, neve artificial, pedrarias douradas e laço de cetim.' })">
+                        <img :src="getMediaUrl('WhatsApp Image 2026-11-23 at 10.42.08 PM (1).jpeg')"
+                             @error="handleImageFallback($event, 'Bola de Natal Personalizada')"
+                             alt="Bola de Natal Personalizada Mãe e Bebê"
+                             class="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-natal-red/95 text-white text-[11px] font-extrabold px-3 py-1 rounded-full border border-natal-goldLight flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i>
+                            <span>Sucesso de Natal</span>
                         </div>
-                        
-                        <div class="absolute top-6 right-6 bg-gradient-to-r from-natal-red to-red-700 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-xl border border-yellow-300 flex items-center gap-1.5 z-10">
-                            <span>✨</span> <span x-text="heroMain.tag"></span>
-                        </div>
-
-                        <div class="absolute bottom-6 left-6 right-6 bg-slate-950/95 backdrop-blur-md p-3.5 rounded-xl border border-natal-gold/40 text-left z-10 shadow-lg">
-                            <span class="text-natal-goldLight text-xs font-extrabold uppercase tracking-wider flex items-center gap-1">
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Destaque da Loja Física
-                            </span>
-                            <p class="text-white font-semibold text-xs mt-0.5" x-text="heroMain.desc"></p>
+                        <div class="absolute bottom-3 right-3 bg-black/75 text-white text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                            <i data-lucide="maximize-2" class="w-3 h-3 text-natal-goldLight"></i>
+                            <span>Ampliar Foto</span>
                         </div>
                     </div>
+                    <div class="flex items-center justify-between px-2">
+                        <div>
+                            <h3 class="font-heading font-bold text-base text-white">Bolas de Natal com Foto & Neve</h3>
+                            <p class="text-xs text-slate-300">Acabamento com strass dourado e laço de cetim</p>
+                        </div>
+                        <a :href="getWhatsAppLink('Olá! Quero encomendar Bolas de Natal Personalizadas com Foto!')" target="_blank"
+                           class="bg-emerald-600 hover:bg-emerald-500 text-white p-3 rounded-2xl shadow-lg transition-transform hover:scale-105">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                    <!-- MINIATURAS CLICÁVEIS -->
-                    <div class="space-y-1.5">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-natal-goldLight block text-center lg:text-left flex items-center gap-1 justify-center lg:justify-start">
-                            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 animate-bounce"></i> Clique em qualquer foto abaixo para exibi-la em destaque no topo:
-                        </span>
-                        <div class="grid grid-cols-3 gap-3">
-                            <template x-for="(thumb, idx) in thumbnails" :key="idx">
-                                <button @click="selectImage(idx)" 
-                                        class="relative bg-slate-950 border border-natal-gold/40 hover:border-natal-goldLight rounded-2xl p-1.5 flex flex-col items-center justify-center shadow-lg h-28 group transition-all duration-300 hover:scale-105 hover:gold-glow focus:outline-none">
-                                    <div class="w-full h-full bg-slate-900 rounded-xl overflow-hidden p-1 flex items-center justify-center">
-                                        <img :src="thumb.src" 
-                                             @error="$el.src='https://placehold.co/300x200/065F46/FBBF24?text=Studio+CZ'" 
-                                             :alt="thumb.tag" 
-                                             class="w-full h-full object-contain rounded-lg group-hover:scale-110 transition-transform duration-300">
+    <!-- SEÇÃO: TOUR & BASTIDORES DO ATELIÊ (VÍDEOS + FOTOS DA MÁQUINA LASER) -->
+    <section id="tour" class="py-16 sm:py-20 bg-slate-950 text-white border-b border-natal-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-natal-goldLight text-xs font-extrabold uppercase tracking-widest flex items-center gap-1.5">
+                        <i data-lucide="film" class="w-4 h-4"></i> Direto do Nosso Ateliê
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white mt-1">Bastidores, Gravação a Laser & Novidades</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    Acompanhe nossa produção real em gravação a laser, sublimação e montagem dos kits exclusivos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- VÍDEO 1 -->
+                <div class="bg-slate-900 rounded-3xl border border-natal-gold/30 overflow-hidden shadow-2xl flex flex-col justify-between group">
+                    <div class="relative h-[380px] bg-black p-3 flex items-center justify-center">
+                        <video class="w-full h-full object-contain rounded-2xl cursor-pointer" 
+                               loop muted playsinline preload="metadata"
+                               :poster="createPosterDataUri('Tour Canecas Studio CZ', '#0F172A')"
+                               :src="getMediaUrl('WhatsApp Video 2026-11-23 at 10.37.48 PM.mp4', true)"
+                               @mouseenter="$el.play()"
+                               @mouseleave="$el.pause()"
+                               @click="openModal({ type: 'video', src: getMediaUrl('WhatsApp Video 2026-11-23 at 10.37.48 PM.mp4'), title: 'Tour pelas Canecas de Natal & Casal', description: 'Canecas com tampa de Papai Noel, alça de bambu, modelos de casal que se encaixam, mágicas e emojis 3D.' })">
+                        </video>
+                        <div class="absolute top-5 left-5 bg-slate-950/85 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-natal-goldLight border border-natal-gold/40 flex items-center gap-1">
+                            <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Coleção Lançamento
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2 bg-slate-900 border-t border-natal-gold/20">
+                        <h3 class="font-heading font-extrabold text-lg text-white">Tour pelas Canecas de Natal & Casal</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Canecas com tampa de Papai Noel, alça de bambu, modelos de casal que se encaixam, mágicas e emojis 3D.</p>
+                    </div>
+                </div>
+
+                <!-- FOTO BASTIDORES MÁQUINA LASER MECOLOUR -->
+                <div class="bg-slate-900 rounded-3xl border border-natal-gold/30 overflow-hidden shadow-2xl flex flex-col justify-between group cursor-pointer"
+                     @click="openModal({ type: 'image', src: getMediaUrl('WhatsApp Image 2026-11-23 at 11.14.33 PM (1).jpeg'), title: 'Bastidores: Gravação a Laser na Máquina Mecolour', description: 'Precisão milimétrica na gravação rotativa em copos térmicos, taças e cuias.' })">
+                    <div class="relative h-[380px] bg-black p-3 flex items-center justify-center">
+                        <img :src="getMediaUrl('WhatsApp Image 2026-11-23 at 11.14.33 PM (1).jpeg')"
+                             @error="handleImageFallback($event, 'Gravação a Laser Mecolour')"
+                             alt="Bastidores Gravação Laser na Máquina Mecolour"
+                             class="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-5 left-5 bg-slate-950/85 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-natal-goldLight border border-natal-gold/40 flex items-center gap-1">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i> Tecnologia Laser
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2 bg-slate-900 border-t border-natal-gold/20">
+                        <h3 class="font-heading font-extrabold text-lg text-white">Gravação Rotativa a Laser</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Personalização definitiva com eixo rotativo para copos térmicos, taças e cuias com acabamento impecável.</p>
+                    </div>
+                </div>
+
+                <!-- VÍDEO 3 -->
+                <div class="bg-slate-900 rounded-3xl border border-natal-gold/30 overflow-hidden shadow-2xl flex flex-col justify-between group">
+                    <div class="relative h-[380px] bg-black p-3 flex items-center justify-center">
+                        <video class="w-full h-full object-contain rounded-2xl cursor-pointer" 
+                               loop muted playsinline preload="metadata"
+                               :poster="createPosterDataUri('Brindes Corporativos Studio CZ', '#064E3B')"
+                               :src="getMediaUrl('WhatsApp Video 2026-11-23 at 11.20.41 PM.mp4', true)"
+                               @mouseenter="$el.play()"
+                               @mouseleave="$el.pause()"
+                               @click="openModal({ type: 'video', src: getMediaUrl('WhatsApp Video 2026-11-23 at 11.20.41 PM.mp4'), title: 'Brindes Corporativos Embalados', description: 'Produção em escala de copos térmicos gravados a laser, embalados individualmente com laço para empresas.' })">
+                        </video>
+                        <div class="absolute top-5 left-5 bg-slate-950/85 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-natal-goldLight border border-natal-gold/40 flex items-center gap-1">
+                            <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Encomendas em Lote
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2 bg-slate-900 border-t border-natal-gold/20">
+                        <h3 class="font-heading font-extrabold text-lg text-white">Brindes Corporativos Embalados</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Produção em escala de copos térmicos gravados a laser, embalados individualmente com laço para empresas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COFRES MÁGICOS DE PRESENTES (CLIQUE PARA ABRIR E REVELAR MAIS OPÇÕES) -->
+    <section id="cofres" class="py-16 sm:py-24 bg-gradient-to-b from-slate-950 via-natal-redDark/40 to-slate-950 text-white relative border-b border-natal-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-natal-gold/20 border border-natal-gold/50 text-natal-goldLight text-xs font-extrabold uppercase tracking-widest">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                    <span>Coleções Selecionadas</span>
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+                    Cofres de Presentes Studio CZ
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Clique em qualquer cofre abaixo para abrir e visualizar nossas fotos e vídeos reais organizados por tema.
+                </p>
+            </div>
+
+            <!-- BOTÕES DOS 4 COFRES INTERATIVOS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <template x-for="(vault, vIdx) in vaults" :key="vIdx">
+                    <button @click="toggleVault(vIdx)"
+                            class="relative rounded-3xl p-6 text-left transition-all duration-300 border-2 flex flex-col justify-between min-h-[210px] group overflow-hidden"
+                            :class="activeVaultIndex === vIdx ? 'bg-gradient-to-br from-natal-red to-slate-900 border-natal-goldLight shadow-2xl scale-[1.02] gold-glow' : 'bg-slate-900/90 hover:bg-slate-900 border-natal-gold/30 hover:border-natal-gold'">
+                        
+                        <div class="flex items-center justify-between w-full mb-4">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center transition-colors"
+                                 :class="activeVaultIndex === vIdx ? 'bg-natal-gold text-slate-950' : 'bg-slate-800 text-natal-goldLight'">
+                                <i :data-lucide="activeVaultIndex === vIdx ? 'unlock' : 'lock'" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider"
+                                  :class="activeVaultIndex === vIdx ? 'bg-natal-gold text-slate-950' : 'bg-slate-800 text-natal-goldLight border border-natal-gold/30'"
+                                  x-text="vault.items.length + ' Opções'">
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="font-heading font-extrabold text-lg text-white group-hover:text-natal-goldLight transition-colors" x-text="vault.title"></h3>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed" x-text="vault.subtitle"></p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-natal-goldLight">
+                            <span x-text="activeVaultIndex === vIdx ? 'Cofre Aberto' : 'Clique para Abrir'"></span>
+                            <i :data-lucide="activeVaultIndex === vIdx ? 'chevron-up' : 'chevron-down'" class="w-4 h-4"></i>
+                        </div>
+                    </button>
+                </template>
+            </div>
+
+            <!-- CONTEÚDO EXPANDIDO DO COFRE ABERTO -->
+            <div x-show="activeVaultIndex !== null" x-transition class="mt-10 bg-slate-900/95 border-2 border-natal-gold/50 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <template x-if="activeVaultIndex !== null">
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
+                            <div>
+                                <span class="text-natal-goldLight text-xs font-extrabold uppercase tracking-widest block">Conteúdo do Cofre Selecionado</span>
+                                <h3 class="font-heading font-extrabold text-2xl text-white mt-1" x-text="vaults[activeVaultIndex].title"></h3>
+                            </div>
+                            <button @click="activeVaultIndex = null" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-800 hover:bg-natal-red text-white text-xs font-bold border border-slate-700 transition-colors flex items-center gap-1.5">
+                                <span>Fechar Cofre</span>
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <template x-for="(vItem, itemIdx) in vaults[activeVaultIndex].items" :key="itemIdx">
+                                <div class="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden flex flex-col justify-between group hover:border-natal-gold/60 transition-all">
+                                    <div class="relative h-64 bg-black p-3 flex items-center justify-center cursor-pointer"
+                                         @click="openModal({ type: vItem.video ? 'video' : 'image', src: getMediaUrl(vItem.video || vItem.image), title: vItem.title, description: vItem.description })">
+                                        <template x-if="vItem.video">
+                                            <video class="w-full h-full object-contain rounded-xl"
+                                                   muted loop playsinline preload="metadata"
+                                                   :poster="createPosterDataUri(vItem.title, '#7F1D1D')"
+                                                   :src="getMediaUrl(vItem.video, true)"
+                                                   @mouseenter="$el.play()"
+                                                   @mouseleave="$el.pause()">
+                                            </video>
+                                        </template>
+                                        <template x-if="!vItem.video">
+                                            <img :src="getMediaUrl(vItem.image, false)"
+                                                 @error="handleImageFallback($event, vItem.title)"
+                                                 :alt="vItem.title"
+                                                 class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
+                                        </template>
+                                        <span class="absolute top-3 right-3 bg-natal-red/90 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-yellow-300/60"
+                                              x-text="vItem.video ? 'Vídeo' : 'Foto Real'">
+                                        </span>
                                     </div>
-                                    <span class="absolute -bottom-2 bg-natal-gold text-slate-950 text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow border border-yellow-200 opacity-90 group-hover:opacity-100 whitespace-nowrap">
-                                        Clique p/ Trocar 🔄
-                                    </span>
-                                </button>
+                                    <div class="p-4 space-y-2">
+                                        <h4 class="font-heading font-bold text-sm text-white line-clamp-1" x-text="vItem.title"></h4>
+                                        <p class="text-xs text-slate-400 leading-relaxed line-clamp-2" x-text="vItem.description"></p>
+                                        <a :href="getWhatsAppLink('Olá Studio CZ! Vi no Cofre (' + vaults[activeVaultIndex].title + ') e quero encomendar: ' + vItem.title)" target="_blank"
+                                           class="mt-2 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors">
+                                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                            <span>Pedir este Item</span>
+                                        </a>
+                                    </div>
+                                </div>
                             </template>
                         </div>
                     </div>
-                </div>
+                </template>
             </div>
-
         </div>
     </section>
 
-    <!-- NOVA SEÇÃO: TOUR VIRTUAL & VÍDEOS MÓVEIS COM TRILHA SONORA NATALINA -->
-    <section id="experiencia" class="py-16 sm:py-24 bg-slate-950 text-white relative border-b border-natal-gold/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
-                <span class="text-natal-goldLight font-extrabold text-xs uppercase tracking-widest block">🎬 Tour Virtual pelo Ateliê</span>
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
-                    Sinta o Encanto e a Magia do Nosso Espaço
-                </h2>
-                <p class="text-slate-300 text-sm sm:text-base">
-                    Confira em detalhes a nossa fachada acolhedora, o ateliê totalmente preparado para as festas e a produção artesanal de Santiago.
-                </p>
-
-                <!-- Botão de Ativação da Trilha Instrumental -->
-                <div class="pt-2">
-                    <button @click="toggleMusic()" 
-                            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-natal-gold to-amber-500 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 transition-all gold-glow border border-yellow-200">
-                        <i data-lucide="volume-2" class="w-4 h-4"></i>
-                        <span x-text="isMusicPlaying ? 'Pausar Trilha de Natal 🔊' : 'Ativar Trilha Instrumental de Natal 🎵'"></span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- GRID DE VÍDEOS OFICIAIS COM SOM NATALINO DE SINTETIZADOR EMBUTIDO -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- VÍDEO 1: FACHADA & CHEGADA -->
-                <div class="bg-slate-900 rounded-3xl border border-natal-gold/30 overflow-hidden shadow-2xl flex flex-col justify-between group">
-                    <div class="relative h-[420px] bg-slate-950 p-3 flex items-center justify-center">
-                        <video class="w-full h-full object-contain rounded-2xl cursor-pointer" 
-                               autoplay loop muted playsinline poster="fachada1.jpg"
-                               @click="handleVideoClick($event)">
-                            <source src="video1.MOV" type="video/quicktime">
-                            <source src="video1.mp4" type="video/mp4">
-                        </video>
-                        <div class="absolute top-5 left-5 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-natal-goldLight border border-natal-gold/40 flex items-center gap-1 z-10">
-                            <span>🏢</span> Chegada à Loja
-                        </div>
-                        <div class="absolute top-5 right-5 bg-emerald-950/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-emerald-300 border border-emerald-400/40 flex items-center gap-1.5 z-10 shadow-lg">
-                            <i data-lucide="music" class="w-3.5 h-3.5 text-natal-goldLight"></i> Trilha de Natal 🎵
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-2 bg-slate-900 border-t border-natal-gold/20">
-                        <h3 class="font-heading font-extrabold text-lg text-white">Fachada & Recepção</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Localização privilegiada no centro de Santiago, com acesso fácil e vitrines repletas de novidades.</p>
-                    </div>
-                </div>
-
-                <!-- VÍDEO 2: LOGO 3D & ESCADA DE NATAL -->
-                <div class="bg-slate-900 rounded-3xl border border-natal-gold/30 overflow-hidden shadow-2xl flex flex-col justify-between group">
-                    <div class="relative h-[420px] bg-slate-950 p-3 flex items-center justify-center">
-                        <video class="w-full h-full object-contain rounded-2xl cursor-pointer" 
-                               autoplay loop muted playsinline poster="studiocz12.jpg"
-                               @click="handleVideoClick($event)">
-                            <source src="video2.MOV" type="video/quicktime">
-                            <source src="video2.mp4" type="video/mp4">
-                        </video>
-                        <div class="absolute top-5 left-5 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-natal-goldLight border border-natal-gold/40 flex items-center gap-1 z-10">
-                            <span>✨</span> Clima Natalino Interno
-                        </div>
-                        <div class="absolute top-5 right-5 bg-emerald-950/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-emerald-300 border border-emerald-400/40 flex items-center gap-1.5 z-10 shadow-lg">
-                            <i data-lucide="music" class="w-3.5 h-3.5 text-natal-goldLight"></i> Trilha de Natal 🎵
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-2 bg-slate-900 border-t border-natal-gold/20">
-                        <h3 class="font-heading font-extrabold text-lg text-white">Ateliê & Gnomos de Natal</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Nossa escada decorada e a marca Studio CZ preparadas para acolher cada pedido especial de Natal.</p>
-                    </div>
-                </div>
-
-                <!-- VÍDEO 3: APRESENTAÇÃO COMPLETA DA LOJA -->
-                <div class="bg-slate-900 rounded-3xl border border-natal-gold/30 overflow-hidden shadow-2xl flex flex-col justify-between group">
-                    <div class="relative h-[420px] bg-slate-950 p-3 flex items-center justify-center">
-                        <video class="w-full h-full object-contain rounded-2xl cursor-pointer" 
-                               autoplay loop muted playsinline poster="studiocz9.jpg"
-                               @click="handleVideoClick($event)">
-                            <source src="studiocz1.mp4" type="video/mp4">
-                            <source src="studiocz1.MOV" type="video/quicktime">
-                        </video>
-                        <div class="absolute top-5 left-5 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-natal-goldLight border border-natal-gold/40 flex items-center gap-1 z-10">
-                            <span>🎁</span> Vitrine de Produtos
-                        </div>
-                        <div class="absolute top-5 right-5 bg-emerald-950/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-emerald-300 border border-emerald-400/40 flex items-center gap-1.5 z-10 shadow-lg">
-                            <i data-lucide="music" class="w-3.5 h-3.5 text-natal-goldLight"></i> Trilha de Natal 🎵
-                        </div>
-                    </div>
-                    <div class="p-6 space-y-2 bg-slate-900 border-t border-natal-gold/20">
-                        <h3 class="font-heading font-extrabold text-lg text-white">Variedade & Prateleiras</h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">Cuias, garrafas térmicas, taças, canecas e mimos exclusivos em exposição permanente.</p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- CARROSSEL NATALINO DINÂMICO DE SERVIÇOS & KITS -->
+    <!-- CARROSSEL DE DESTAQUES (FOTOS REAIS + VÍDEOS) -->
     <section id="carrossel" class="py-16 bg-slate-950 text-white relative border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-8">
-            
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-                <div>
-                    <span class="text-natal-goldLight text-xs font-extrabold uppercase tracking-widest block">Mostruário Natalino Dinâmico</span>
-                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white mt-1">
-                        Destaques de Natal & Presentes Inesquecíveis
-                    </h2>
-                    <p class="text-slate-400 text-sm mt-1">Clique no slide para navegar direto até o produto no mostruário abaixo.</p>
-                </div>
-
-                <!-- CONTROLES -->
-                <div class="flex items-center gap-3">
-                    <button @click="prevSlide()" class="w-10 h-10 rounded-full bg-slate-900 hover:bg-natal-red border border-natal-gold/30 flex items-center justify-center text-white transition-colors">
-                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
-                    </button>
-                    <button @click="nextSlide()" class="w-10 h-10 rounded-full bg-slate-900 hover:bg-natal-red border border-natal-gold/30 flex items-center justify-center text-white transition-colors">
-                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- CARROSSEL CONTAINER -->
-            <div class="relative overflow-hidden rounded-3xl border border-natal-gold/30 bg-slate-900 shadow-2xl">
-                <div class="flex transition-transform duration-500 ease-out" :style="`transform: translateX(-${activeSlide * 100}%)`">
-                    
+            <div class="bg-slate-900 rounded-3xl border border-natal-gold/30 overflow-hidden shadow-2xl relative">
+                <div class="flex transition-transform duration-500 ease-out" :style="'transform: translateX(-' + (activeSlide * 100) + '%)'">
                     <template x-for="(slide, index) in slides" :key="index">
-                        <div class="w-full flex-shrink-0 grid grid-cols-1 lg:grid-cols-12 min-h-[440px] items-center">
-                            <div class="lg:col-span-7 h-72 sm:h-96 lg:h-full relative overflow-hidden bg-slate-950 flex items-center justify-center p-4">
-                                <img :src="slide.image" 
-                                     @error="$el.src='https://placehold.co/800x600/7F1D1D/FBBF24?text=' + encodeURIComponent(slide.title)"
-                                     :alt="slide.title" class="w-full h-full object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <div class="w-full flex-shrink-0 grid grid-cols-1 lg:grid-cols-12 min-h-[420px] items-center">
+                            <div class="lg:col-span-7 h-72 sm:h-96 lg:h-[440px] relative overflow-hidden bg-black flex items-center justify-center p-4 cursor-pointer"
+                                 @click="openModal({ type: slide.video ? 'video' : 'image', src: getMediaUrl(slide.video || slide.image), title: slide.title, description: slide.description })">
+                                <template x-if="slide.video">
+                                    <video class="w-full h-full object-contain rounded-2xl" loop muted playsinline preload="metadata"
+                                           :poster="createPosterDataUri(slide.title, '#7F1D1D')"
+                                           :src="getMediaUrl(slide.video, true)"
+                                           @mouseenter="$el.play()"
+                                           @mouseleave="$el.pause()">
+                                    </video>
+                                </template>
+                                <template x-if="!slide.video">
+                                    <img :src="getMediaUrl(slide.image, false)" 
+                                         @error="handleImageFallback($event, slide.title)"
+                                         :alt="slide.title" class="w-full h-full object-contain rounded-2xl">
+                                </template>
                             </div>
                             
                             <div class="lg:col-span-5 p-6 sm:p-10 space-y-4">
-                                <span class="px-3.5 py-1 rounded-full bg-natal-red/40 border border-natal-gold/40 text-natal-goldLight text-xs font-bold uppercase tracking-wider inline-block" x-text="slide.tag"></span>
+                                <span class="inline-block px-3 py-1 rounded-full bg-natal-gold/20 text-natal-goldLight text-xs font-extrabold uppercase tracking-wider border border-natal-gold/40" x-text="slide.tag"></span>
                                 <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-white" x-text="slide.title"></h3>
                                 <p class="text-slate-300 text-sm leading-relaxed" x-text="slide.description"></p>
-                                
-                                <div class="pt-4 flex flex-col sm:flex-row gap-3">
-                                    <a :href="slide.targetSection" class="bg-gradient-to-r from-natal-gold to-amber-500 hover:from-amber-500 hover:to-natal-gold text-slate-950 font-bold px-5 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
-                                        <span>Ver no Mostruário Abaixo</span>
-                                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                                <div class="pt-3 flex flex-wrap gap-3">
+                                    <a :href="slide.targetSection" @click="categoryFilter = slide.filter"
+                                       class="bg-natal-red hover:bg-natal-redBright text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-colors">
+                                        Ver Categoria no Catálogo
                                     </a>
-                                    <a :href="getWhatsAppLink('Olá Studio CZ! Tenho interesse no kit de Natal: ' + slide.title)" target="_blank"
-                                       class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-3 rounded-xl text-sm transition-colors border border-emerald-400 flex items-center justify-center gap-2">
-                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                                        <span>Pedir no WhatsApp</span>
+                                    <a :href="getWhatsAppLink('Olá Studio CZ! Gostei do destaque: ' + slide.title)" target="_blank"
+                                       class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition-colors">
+                                        Encomendar Agora
                                     </a>
                                 </div>
                             </div>
                         </div>
                     </template>
-
                 </div>
 
-                <!-- INDICADORES -->
-                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center gap-2 z-20">
-                    <template x-for="(slide, index) in slides" :key="index">
-                        <button @click="activeSlide = index"
-                                class="h-2 rounded-full transition-all duration-300"
-                                :class="activeSlide === index ? 'w-8 bg-natal-gold' : 'w-2 bg-slate-700'"></button>
-                    </template>
+                <!-- Controles Carrossel -->
+                <div class="flex items-center justify-between px-6 py-4 bg-slate-950/80 border-t border-slate-800">
+                    <div class="flex gap-2">
+                        <template x-for="(s, i) in slides" :key="i">
+                            <button @click="activeSlide = i" class="h-2.5 rounded-full transition-all"
+                                    :class="activeSlide === i ? 'w-8 bg-natal-goldLight' : 'w-2.5 bg-slate-600'"></button>
+                        </template>
+                    </div>
+                    <div class="flex gap-2">
+                        <button @click="prevSlide()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-natal-red text-white text-xs font-bold">Anterior</button>
+                        <button @click="nextSlide()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-natal-red text-white text-xs font-bold">Próximo</button>
+                    </div>
                 </div>
             </div>
-
         </div>
     </section>
 
-    <!-- MOSTRUÁRIO COMPLETO DE PRODUTOS COM ALTURA UNIFORME E PROPORCIONAL -->
-    <section id="produtos" class="py-16 sm:py-24 bg-slate-100 text-slate-800 relative">
+    <!-- MOSTRUÁRIO COMPLETO POR CATEGORIAS -->
+    <section id="produtos" class="py-16 sm:py-24 bg-natal-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <span class="text-natal-red font-extrabold text-xs uppercase tracking-widest block">🛍️ Catálogo & Mostruário de Natal</span>
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="text-natal-red font-extrabold text-xs uppercase tracking-widest">Acervo Completo Studio CZ</span>
                 <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
-                    Presentes Personalizados que Emocionam
+                    Explore Todas as Fotos e Vídeos por Categoria
                 </h2>
                 <p class="text-slate-600 text-sm sm:text-base">
-                    Escolha o item ideal para sua família, amigo secreto ou empresa e encomende direto pelo WhatsApp.
+                    Clique em qualquer foto ou vídeo para ampliar em tela cheia ou filtre abaixo pelo estilo de presente desejado.
                 </p>
             </div>
 
-            <!-- FILTROS DE CATEGORIA NATALINA -->
-            <div class="flex flex-wrap justify-center gap-2.5 mb-12">
+            <!-- Filtros -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
                 <button @click="categoryFilter = 'todos'"
-                        class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all"
-                        :class="categoryFilter === 'todos' ? 'bg-natal-red text-white shadow-md' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-300'">
-                    🎄 Todos os Presentes
+                        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all"
+                        :class="categoryFilter === 'todos' ? 'bg-natal-red text-white shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-amber-50 border border-slate-200'">
+                    Todos
                 </button>
-                <button @click="categoryFilter = 'amigo-secreto'"
-                        class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all"
-                        :class="categoryFilter === 'amigo-secreto' ? 'bg-natal-red text-white shadow-md' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-300'">
-                    🎁 Amigo Secreto & Mimos
+                <button @click="categoryFilter = 'apenas-fotos'"
+                        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all"
+                        :class="categoryFilter === 'apenas-fotos' ? 'bg-natal-red text-white shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-amber-50 border border-slate-200'">
+                    Fotos Reais
                 </button>
-                <button @click="categoryFilter = 'kits-natal'"
-                        class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all"
-                        :class="categoryFilter === 'kits-natal' ? 'bg-natal-red text-white shadow-md' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-300'">
-                    📦 Kits Especiais & MDF
+                <button @click="categoryFilter = 'apenas-videos'"
+                        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all"
+                        :class="categoryFilter === 'apenas-videos' ? 'bg-natal-red text-white shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-amber-50 border border-slate-200'">
+                    Vídeos & Bastidores
                 </button>
-                <button @click="categoryFilter = 'cuias-canecas'"
-                        class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all"
-                        :class="categoryFilter === 'cuias-canecas' ? 'bg-natal-red text-white shadow-md' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-300'">
-                    ☕ Canecas & Cuias Laser
+                <button @click="categoryFilter = 'natal-mimos'"
+                        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all"
+                        :class="categoryFilter === 'natal-mimos' ? 'bg-natal-red text-white shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-amber-50 border border-slate-200'">
+                    Natal & Amigo Secreto
                 </button>
-                <button @click="categoryFilter = 'corporativo'"
-                        class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all"
-                        :class="categoryFilter === 'corporativo' ? 'bg-natal-red text-white shadow-md' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-300'">
-                    🏢 Fim de Ano Empresa
+                <button @click="categoryFilter = 'cuias-termicos'"
+                        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all"
+                        :class="categoryFilter === 'cuias-termicos' ? 'bg-natal-red text-white shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-amber-50 border border-slate-200'">
+                    Taças & Cuias Laser
+                </button>
+                <button @click="categoryFilter = 'canecas-afetivos'"
+                        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all"
+                        :class="categoryFilter === 'canecas-afetivos' ? 'bg-natal-red text-white shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-amber-50 border border-slate-200'">
+                    Canecas & Almofadas
+                </button>
+                <button @click="categoryFilter = 'kits-luxo'"
+                        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all"
+                        :class="categoryFilter === 'kits-luxo' ? 'bg-natal-red text-white shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-amber-50 border border-slate-200'">
+                    Kits MDF & Formaturas
+                </button>
+                <button @click="categoryFilter = 'festas-corporativo'"
+                        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all"
+                        :class="categoryFilter === 'festas-corporativo' ? 'bg-natal-red text-white shadow-lg scale-105' : 'bg-white text-slate-700 hover:bg-amber-50 border border-slate-200'">
+                    Festas & Corporativo
                 </button>
             </div>
 
-            <!-- GRID DE PRODUTOS COM IMAGENS PADRONIZADAS E IMPECÁVEIS -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- CARD 1: KITS DE FESTA CARROS -->
-                <div id="kits-natal" x-show="categoryFilter === 'todos' || categoryFilter === 'amigo-secreto' || categoryFilter === 'kits-natal'" x-transition
-                     class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-950 flex items-center justify-center p-4 border-b border-slate-200">
-                            <img src="IMG_2325.jpg" 
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/991B1B/FFF?text=Lembrancinhas+Carros'" 
-                                 alt="Lembrancinhas Tema Carros" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-4 right-4 bg-natal-red text-white text-[11px] font-extrabold uppercase px-3.5 py-1.5 rounded-full shadow border border-yellow-300 z-10">
-                                🏎️ Lembrancinhas Infantis
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-2">
-                            <h3 class="font-heading font-extrabold text-xl text-slate-900">Kits Festa Personalizados (Tema Carros)</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Sacolinhas surpresa com tags personalizadas de agradecimento para aniversários e eventos inesquecíveis.</p>
-                        </div>
-                    </div>
-                    <div class="p-6 pt-0">
-                        <a :href="getWhatsAppLink('Olá Studio CZ! Quero encomendar Lembrancinhas Personalizadas Tema Carros.')" target="_blank"
-                           class="w-full bg-natal-red hover:bg-red-700 text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-md">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            Encomendar no WhatsApp
-                        </a>
-                    </div>
+            <!-- Campo de Busca Rápida -->
+            <div class="max-w-md mx-auto mb-10">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" x-model="searchQuery" placeholder="Buscar por caneca, cuia, taça, MDF, Natal, caneta..."
+                           class="w-full bg-white border border-slate-300 rounded-2xl pl-11 pr-4 py-3 text-sm text-slate-800 focus:border-natal-red outline-none shadow-sm">
                 </div>
-
-                <!-- CARD 2: COPOS PERSONALIZADOS ALICE -->
-                <div id="almofadas-natal" x-show="categoryFilter === 'todos' || categoryFilter === 'amigo-secreto'" x-transition
-                     class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-950 flex items-center justify-center p-4 border-b border-slate-200">
-                            <img src="IMG_2568.jpg" 
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/D97706/FFF?text=Copos+Alice'" 
-                                 alt="Copos Long Drink Alice" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-4 right-4 bg-purple-700 text-white text-[11px] font-extrabold uppercase px-3.5 py-1.5 rounded-full shadow z-10">
-                                👑 Aniversários & Festas
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-2">
-                            <h3 class="font-heading font-extrabold text-xl text-slate-900">Copos Long Drink Embalados</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Copos personalizados com adesivos fotográficos temáticos (Alice no País das Maravilhas) embalados individualmente com laço.</p>
-                        </div>
-                    </div>
-                    <div class="p-6 pt-0">
-                        <a :href="getWhatsAppLink('Olá Studio CZ! Quero ver opções de Copos Personalizados para festa.')" target="_blank"
-                           class="w-full bg-natal-red hover:bg-red-700 text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-md">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            Encomendar no WhatsApp
-                        </a>
-                    </div>
-                </div>
-
-                <!-- CARD 3: KIT AFETIVO EXECUTIVO -->
-                <div id="kits-natal" x-show="categoryFilter === 'todos' || categoryFilter === 'kits-natal' || categoryFilter === 'corporativo'" x-transition
-                     class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-950 flex items-center justify-center p-4 border-b border-slate-200">
-                            <img src="IMG_2519.jpg" 
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/065F46/FFF?text=Kit+Gestor+Personalizado'" 
-                                 alt="Kit Caderno e Caneca" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-4 right-4 bg-natal-red text-white text-[11px] font-extrabold uppercase px-3.5 py-1.5 rounded-full shadow border border-yellow-300 z-10">
-                                🎁 Presente Executivo
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-2">
-                            <h3 class="font-heading font-extrabold text-xl text-slate-900">Kit Agenda/Caderno + Caneca com Coração</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Presente personalizado com foto e dedicatória especial para gestores, líderes e pessoas queridas.</p>
-                        </div>
-                    </div>
-                    <div class="p-6 pt-0">
-                        <a :href="getWhatsAppLink('Olá Studio CZ! Quero encomendar o Kit Caderno e Caneca Personalizada.')" target="_blank"
-                           class="w-full bg-natal-red hover:bg-red-700 text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-md">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            Encomendar no WhatsApp
-                        </a>
-                    </div>
-                </div>
-
-                <!-- CARD 4: COPO TÉRMICO BRUTTIS & HEINEKEN -->
-                <div id="garrafas-natal" x-show="categoryFilter === 'todos' || categoryFilter === 'cuias-canecas' || categoryFilter === 'corporativo'" x-transition
-                     class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-950 flex items-center justify-center p-4 border-b border-slate-200">
-                            <img src="IMG_2377.jpg" 
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/7F1D1D/FFF?text=Copo+Termico+Laser'" 
-                                 alt="Copo Termico Bruttis e Heineken" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-4 right-4 bg-slate-900 text-white text-[11px] font-extrabold uppercase px-3.5 py-1.5 rounded-full shadow z-10">
-                                🍻 Gravação a Laser
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-2">
-                            <h3 class="font-heading font-extrabold text-xl text-slate-900">Copos Térmicos & Brindes Corporativos</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Copos térmicos Bruttis com gravação a laser permanente de logotipos de empresas e nomes.</p>
-                        </div>
-                    </div>
-                    <div class="p-6 pt-0">
-                        <a :href="getWhatsAppLink('Olá Studio CZ! Gostaria de cotar Copos Térmicos com gravação a laser.')" target="_blank"
-                           class="w-full bg-natal-red hover:bg-red-700 text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-md">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            Encomendar no WhatsApp
-                        </a>
-                    </div>
-                </div>
-
-                <!-- CARD 5: CADERNOS MINIATURA PERSONALIZADOS -->
-                <div id="polaroid-natal" x-show="categoryFilter === 'todos' || categoryFilter === 'amigo-secreto'" x-transition
-                     class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-950 flex items-center justify-center p-4 border-b border-slate-200">
-                            <img src="IMG_2358.jpg" 
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/D97706/FFF?text=Caderninhos+Personalizados'" 
-                                 alt="Caderninhos Tema Carros" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-4 right-4 bg-amber-600 text-white text-[11px] font-extrabold uppercase px-3.5 py-1.5 rounded-full shadow z-10">
-                                📝 Papelaria Criativa
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-2">
-                            <h3 class="font-heading font-extrabold text-xl text-slate-900">Caderninhos Espiral Personalizados</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Lembrancinhas de bloco de notas com capas personalizadas em alta definição para festas infantis.</p>
-                        </div>
-                    </div>
-                    <div class="p-6 pt-0">
-                        <a :href="getWhatsAppLink('Olá Studio CZ! Gostaria de encomendar Caderninhos Personalizados.')" target="_blank"
-                           class="w-full bg-natal-red hover:bg-red-700 text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-md">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            Encomendar no WhatsApp
-                        </a>
-                    </div>
-                </div>
-
-                <!-- CARD 6: GARRAFA TÉRMICA ESTILIZADA -->
-                <div id="corporativo-natal" x-show="categoryFilter === 'todos' || categoryFilter === 'cuias-canecas'" x-transition
-                     class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-80 sm:h-96 overflow-hidden bg-slate-950 flex items-center justify-center p-4 border-b border-slate-200">
-                            <img src="IMG_2576.jpg" 
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/0F172A/FFF?text=Garrafa+Termica+Verde'" 
-                                 alt="Garrafa Térmica Verde Cecy" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-4 right-4 bg-emerald-700 text-white text-[11px] font-extrabold uppercase px-3.5 py-1.5 rounded-full shadow z-10">
-                                💧 Garrafas Térmicas
-                            </span>
-                        </div>
-                        <div class="p-6 space-y-2">
-                            <h3 class="font-heading font-extrabold text-xl text-slate-900">Garrafa Térmica com Canudo & Alça</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Garrafas modernas com isolamento térmico, bocal com canudo e gravação personalizada a laser (Ex: Cecy).</p>
-                        </div>
-                    </div>
-                    <div class="p-6 pt-0">
-                        <a :href="getWhatsAppLink('Olá Studio CZ! Quero encomendar Garrafa Térmica personalizada.')" target="_blank"
-                           class="w-full bg-natal-red hover:bg-red-700 text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-md">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            Encomendar no WhatsApp
-                        </a>
-                    </div>
-                </div>
-
             </div>
 
+            <!-- Grid de Produtos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <template x-for="(item, idx) in filteredCatalog" :key="idx">
+                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-72 overflow-hidden bg-slate-950 flex items-center justify-center p-3 border-b border-slate-200 cursor-pointer"
+                                 @click="openModal({ type: item.video ? 'video' : 'image', src: getMediaUrl(item.video || item.image), title: item.title, description: item.description })">
+                                <!-- Renderiza Vídeo -->
+                                <template x-if="item.video">
+                                    <video class="w-full h-full object-contain rounded-xl" 
+                                           loop muted playsinline preload="metadata"
+                                           :poster="createPosterDataUri(item.title, '#7F1D1D')"
+                                           :src="getMediaUrl(item.video, true)"
+                                           @mouseenter="$el.play()"
+                                           @mouseleave="$el.pause()">
+                                    </video>
+                                </template>
+                                <!-- Renderiza Foto Real -->
+                                <template x-if="!item.video">
+                                    <img :src="getMediaUrl(item.image, false)" 
+                                         @error="handleImageFallback($event, item.title)" 
+                                         :alt="item.title" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
+                                </template>
+
+                                <span class="absolute top-3 right-3 text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow z-10"
+                                      :class="item.badgeClass || 'bg-natal-red border border-yellow-300'"
+                                      x-text="item.badge">
+                                </span>
+                                <span class="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md text-natal-goldLight text-[10px] font-bold px-2.5 py-1 rounded-full border border-natal-gold/40 z-10"
+                                      x-text="item.video ? 'Vídeo • Clique p/ Ampliar' : 'Foto Real • Clique p/ Ampliar'">
+                                </span>
+                            </div>
+                            <div class="p-5 space-y-1.5">
+                                <h3 class="font-heading font-extrabold text-base text-slate-900 line-clamp-2" x-text="item.title"></h3>
+                                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3" x-text="item.description"></p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-1">
+                            <a :href="getWhatsAppLink('Olá Studio CZ! Gostaria de encomendar/orçar: ' + item.title)" target="_blank"
+                               class="w-full bg-slate-900 hover:bg-natal-red text-white font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-2 transition-colors shadow">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>Solicitar Orçamento</span>
+                            </a>
+                        </div>
+                    </div>
+                </template>
+            </div>
         </div>
     </section>
 
-    <!-- SIMULADOR E MONTADOR DE PRESENTES DE NATAL PARA WHATSAPP -->
-    <section id="simulador" class="py-16 bg-gradient-to-br from-natal-redDark via-slate-900 to-natal-emerald text-white relative overflow-hidden border-t border-b border-natal-gold/30">
-        <div class="max-w-4xl mx-auto px-4 sm:px-8 relative z-10">
-            <div class="bg-slate-950/90 border border-natal-gold/40 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
-                
+    <!-- SIMULADOR DE PRESENTES & BRINDES -->
+    <section id="simulador" class="py-16 sm:py-24 bg-gradient-to-br from-natal-green via-slate-900 to-natal-redDark text-white border-y-4 border-natal-gold">
+        <div class="max-w-4xl mx-auto px-4 sm:px-8">
+            <div class="bg-slate-950/85 backdrop-blur-md rounded-3xl border border-natal-gold/40 p-6 sm:p-10 shadow-2xl space-y-6">
                 <div class="text-center space-y-2">
-                    <span class="text-natal-goldLight text-xs font-bold uppercase tracking-widest block">🎅 Montador de Pedidos de Natal</span>
-                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white">Monte seu Presente de Fim de Ano</h2>
-                    <p class="text-slate-300 text-xs sm:text-sm">Selecione as opções abaixo para gerar sua mensagem direto para o WhatsApp da loja em Santiago.</p>
+                    <span class="text-natal-goldLight text-xs font-extrabold uppercase tracking-widest">Personalização Sob Medida</span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl">Monte Seu Pedido em 30 Segundos</h2>
+                    <p class="text-slate-300 text-sm">Escolha o estilo do presente e envie direto para o WhatsApp da nossa equipe de criação.</p>
                 </div>
 
-                <form @submit.prevent="sendNatalSimulatedBudget()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                        <label class="block text-xs font-bold text-natal-goldLight mb-1">Para quem é o presente?</label>
-                        <select x-model="simTarget" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-natal-gold">
-                            <option value="Amigo Secreto (Trabalho/Amigos)">🎁 Amigo Secreto (Trabalho/Amigos)</option>
-                            <option value="Família (Pai, Mãe, Avós)">❤️ Família (Pai, Mãe, Avós)</option>
-                            <option value="Namorado(a) / Cônjuge">💑 Namorado(a) / Cônjuge</option>
-                            <option value="Colaboradores / Clientes da Empresa">🏢 Colaboradores / Clientes da Empresa</option>
+                        <label class="block text-xs font-bold uppercase text-natal-goldLight mb-2">Para quem é o presente?</label>
+                        <select x-model="simTarget" class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-white focus:border-natal-gold outline-none">
+                            <option>Amigo Secreto (Trabalho/Amigos)</option>
+                            <option>Presente de Natal para Família</option>
+                            <option>Namorado(a) / Casal / Bodas</option>
+                            <option>Formatura / Homenagem Profissional</option>
+                            <option>Aniversário / 15 Anos / Lembrancinhas</option>
+                            <option>Brindes Corporativos (Minha Empresa)</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-natal-goldLight mb-1">Tipo de Item Desejado</label>
-                        <select x-model="simProduct" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-natal-gold">
-                            <option value="Kit Especial em Caixa MDF com Caneca">Kit Especial em Caixa MDF com Caneca</option>
-                            <option value="Cuia de Chimarrão Gravada a Laser">Cuia de Chimarrão Gravada a Laser</option>
-                            <option value="Quadro Afetivo com Fotos Polaroid">Quadro Afetivo com Fotos Polaroid</option>
-                            <option value="Caneca de Natal / Amigo Secreto">Caneca de Natal / Amigo Secreto</option>
-                            <option value="Garrafa Térmica / Taças Personalizadas">Garrafa Térmica / Taças Personalizadas</option>
-                            <option value="Chaveiro 3D / Mimos Personalizados">Chaveiro 3D / Mimos Personalizados</option>
+                        <label class="block text-xs font-bold uppercase text-natal-goldLight mb-2">Qual item você prefere?</label>
+                        <select x-model="simProduct" class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-white focus:border-natal-gold outline-none">
+                            <option>Bolas de Natal com Foto & Neve</option>
+                            <option>Caneca Personalizada (Papai Noel / Colher / Mágica)</option>
+                            <option>Taça Térmica ou Copo Térmico a Laser</option>
+                            <option>Cuia de Chimarrão Gravada a Laser</option>
+                            <option>Kit Luxo em Caixa MDF (Espumante / Vinho / Caneta)</option>
+                            <option>Almofada, Azulejo ou Quadro Fotográfico</option>
+                            <option>Sacolinhas, Chinelos, Suculentas ou Ímãs de Festa</option>
                         </select>
                     </div>
+                </div>
 
-                    <div class="md:col-span-2">
-                        <label class="block text-xs font-bold text-natal-goldLight mb-1">Nome ou Texto para Personalizar (Opcional)</label>
-                        <input type="text" x-model="simDetails" placeholder="Ex: Nome da pessoa, frase 'Feliz Natal Vovô', logo da empresa..."
-                               class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-natal-gold">
-                    </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-natal-goldLight mb-2">Detalhes (Quantidade, Nomes, Fotos ou Tema):</label>
+                    <textarea x-model="simDetails" rows="3" placeholder="Ex: Gostaria de 5 canecas de Natal com nomes diferentes ou 30 copos térmicos com a logo da minha empresa..."
+                              class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-4 py-3 text-sm text-white focus:border-natal-gold outline-none"></textarea>
+                </div>
 
-                    <div class="md:col-span-2 pt-2">
-                        <button type="submit"
-                                class="w-full bg-gradient-to-r from-natal-gold to-amber-500 hover:from-amber-500 hover:to-natal-gold text-slate-950 font-extrabold py-4 rounded-xl text-base shadow-xl flex items-center justify-center gap-3 gold-glow transition-all">
-                            <i data-lucide="gift" class="w-5 h-5 text-slate-950"></i>
-                            Gerar Pedido no WhatsApp da Studio CZ 🎄
-                        </button>
-                    </div>
-                </form>
-
+                <a :href="getCustomSimulatorLink()" target="_blank"
+                   class="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-extrabold py-4 rounded-2xl text-base flex items-center justify-center gap-2 shadow-xl transition-transform hover:scale-[1.01]">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span>Enviar Orçamento Personalizado no WhatsApp</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- SEÇÃO ATELIÊ FÍSICO COM AS NOVAS FOTOS DA FAMÍLIA E DO JOÃO MIGUEL -->
-    <section id="sobre" class="py-16 sm:py-24 bg-white text-slate-900 relative">
+    <!-- SEÇÃO COMPLETA DE LOCALIZAÇÃO & MAPA INTERATIVO (SANTA MARIA - RS) -->
+    <section id="localizacao" class="py-16 sm:py-24 bg-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-6 order-2 lg:order-1 space-y-4">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-slate-950 p-2 h-64 flex items-center justify-center group">
-                            <img src="IMG_2397.jpg" 
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/7F1D1D/FFF?text=Equipe+Studio+CZ'" 
-                                 alt="Equipe Studio CZ na Fachada" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded-lg text-[10px] text-white font-bold z-10">
-                                📍 Rua dos Poetas, 1166
-                            </div>
-                        </div>
-                        <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-slate-950 p-2 h-64 flex items-center justify-center group">
-                            <img src="IMG_2368.jpg" 
-                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/065F46/FFF?text=Joao+Miguel+Festas'" 
-                                 alt="João Miguel com Lembrancinhas" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded-lg text-[10px] text-white font-bold z-10">
-                                🎁 Nossa Alegria no Ateliê
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-slate-950 p-2 h-52 flex items-center justify-center group">
-                        <img src="IMG_2360.jpg" 
-                             onerror="this.onerror=null;this.src='https://placehold.co/600x300/D97706/FFF?text=Agradecimento+Especial'" 
-                             alt="Sacolinha Personalizada na Loja" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute bottom-3 left-3 bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-xl text-xs text-white font-bold flex items-center gap-2 z-10">
-                            <span>✨</span> Feito com amor em Santiago - RS
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
-                    <span class="text-natal-red font-extrabold text-xs uppercase tracking-widest block">Atendimento Local em Santiago</span>
-                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
-                        Confecção própria, carinho em cada detalhe e entrega garantida.
-                    </h2>
-                    
-                    <p class="text-slate-600 leading-relaxed text-base">
-                        Na <strong>Studio CZ Personalizados</strong>, sabemos que cada presente e lembrancinha carrega história e sentimento. Por isso, preparamos tudo localmente em nosso ateliê na <strong>Rua dos Poetas, 1166</strong> em Santiago RS.
-                    </p>
-                    <p class="text-slate-600 leading-relaxed text-base">
-                        Venha nos visitar, tomar um chimarrão com a nossa família e conferir de perto a qualidade dos nossos produtos e gravação a laser!
-                    </p>
-
-                    <div class="grid grid-cols-2 gap-4 pt-2">
-                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                            <span class="font-heading font-extrabold text-2xl text-natal-red block">100% Local</span>
-                            <span class="text-xs text-slate-500 font-medium">Santiago RS com produção ágil</span>
-                        </div>
-                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                            <span class="font-heading font-extrabold text-2xl text-emerald-700 block">5.0 ★★★★★</span>
-                            <span class="text-xs text-slate-500 font-medium">Avaliação Máxima no Google</span>
-                        </div>
-                    </div>
-
-                </div>
-
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-natal-red font-extrabold text-xs uppercase tracking-widest">Visite Nosso Ateliê</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+                    Onde Estamos & Horário de Atendimento
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Retire suas encomendas diretamente na loja ou solicite entrega rápida em Santa Maria e envio para todo o Rio Grande do Sul.
+                </p>
             </div>
-        </div>
-    </section>
 
-    <!-- LOCALIZAÇÃO E CONTATO -->
-    <section id="localizacao" class="py-16 sm:py-24 bg-slate-900 text-white relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-5 space-y-6">
-                    <span class="text-natal-goldLight font-extrabold text-xs uppercase tracking-widest block">📍 Endereço & Atendimento</span>
-                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white leading-tight">
-                        Onde encontrar a Studio CZ em Santiago
-                    </h2>
-                    
-                    <div class="space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Informações de Endereço, Horário e Botões GPS -->
+                <div class="lg:col-span-5 bg-natal-cream rounded-3xl border border-natal-gold/30 p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-lg">
+                    <div class="space-y-5">
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-natal-red/40 text-natal-goldLight flex items-center justify-center flex-shrink-0 mt-1 border border-natal-gold/30">
+                            <div class="w-11 h-11 rounded-2xl bg-natal-red text-white flex items-center justify-center shrink-0 shadow">
                                 <i data-lucide="map-pin" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-sm text-white">Endereço da Loja</h4>
-                                <p class="text-xs text-slate-300 mt-0.5">Rua dos Poetas, 1166 - Centro<br>Santiago - RS, CEP 97700-000</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-natal-red/40 text-natal-goldLight flex items-center justify-center flex-shrink-0 mt-1 border border-natal-gold/30">
-                                <i data-lucide="clock" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-white">Horários de Natal</h4>
-                                <p class="text-xs text-slate-300 mt-0.5">
-                                    Segunda a Sexta: 08:30 às 12:00 | 13:30 às 18:00<br>
-                                    Sábado: 08:30 às 12:00 | 13:30 às 17:00
+                                <h3 class="font-heading font-extrabold text-lg text-slate-900">Studio CZ Personalizados</h3>
+                                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                    Rua dos Poetas, 1166 — Centro, Santiago - RS<br>
+                                    <span class="text-xs text-slate-500">Atendimento presencial com localização central e retirada rápida de pedidos.</span>
                                 </p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-900/50 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-1 border border-emerald-500/30">
-                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            <div class="w-11 h-11 rounded-2xl bg-natal-green text-white flex items-center justify-center shrink-0 shadow">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-sm text-white">Contato Direto</h4>
-                                <p class="text-xs text-slate-300 mt-0.5">
-                                    Telefone: (55) 3251-6054<br>
-                                    WhatsApp: +55 (55) 9938-1134
+                                <h3 class="font-heading font-extrabold text-lg text-slate-900">Horário de Atendimento</h3>
+                                <ul class="text-sm text-slate-700 mt-1 space-y-1">
+                                    <li><strong>Segunda a Sexta:</strong> 08h30 às 12h00 • 13h30 às 18h30</li>
+                                    <li><strong>Sábados (Especial Natal):</strong> 09h00 às 13h00</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-natal-gold text-slate-950 flex items-center justify-center shrink-0 shadow">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-extrabold text-lg text-slate-900">Retirada & Entregas</h3>
+                                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                    Retirada na loja no Centro de Santiago - RS, entrega rápida na cidade e envio via Correios/Transportadora para todo o Rio Grande do Sul.
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="pt-2">
-                        <a href="https://maps.google.com/?q=Rua+dos+Poetas+1166+Santiago+RS" target="_blank"
-                           class="bg-gradient-to-r from-natal-gold to-amber-500 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-xs inline-flex items-center gap-2 shadow-lg">
-                            <i data-lucide="navigation" class="w-4 h-4"></i> Traçar Rota no Google Maps
+                    <div class="pt-4 border-t border-natal-gold/20 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Rua+dos+Poetas+1166+Centro+Santiago+RS" target="_blank"
+                           class="bg-slate-900 hover:bg-natal-red text-white font-bold py-3.5 px-4 rounded-2xl text-xs flex items-center justify-center gap-2 transition-colors shadow">
+                            <i data-lucide="navigation" class="w-4 h-4"></i>
+                            <span>Abrir no Google Maps</span>
+                        </a>
+                        <a href="https://waze.com/ul?q=Rua%20dos%20Poetas%201166%20Santiago%20RS" target="_blank"
+                           class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-3.5 px-4 rounded-2xl text-xs flex items-center justify-center gap-2 transition-colors shadow">
+                            <i data-lucide="compass" class="w-4 h-4"></i>
+                            <span>Traçar Rota no Waze</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="lg:col-span-7">
-                    <div class="bg-slate-950 border border-natal-gold/30 rounded-3xl p-3 shadow-2xl">
-                        <div class="w-full h-[380px] rounded-2xl overflow-hidden">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3478.471465223034!2d-54.86903262351296!3d-29.180290192072133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95034a754b2bb389%3A0xb30d3221b0dc5652!2sR.%20dos%20Poetas%2C%201166%20-%20Centro%2C%20Santiago%20-%20RS%2C%2097700-000!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
-                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-                        </div>
-                    </div>
+                <!-- Mapa Interativo Embutido (Google Maps Rua dos Poetas, 1166 - Centro, Santiago - RS) -->
+                <div class="lg:col-span-7 rounded-3xl overflow-hidden border-2 border-natal-gold/40 shadow-xl min-h-[380px] bg-slate-100 relative">
+                    <iframe 
+                        title="Mapa de Localização Studio CZ Personalizados - Rua dos Poetas, 1166, Centro, Santiago - RS"
+                        src="https://maps.google.com/maps?q=Rua%20dos%20Poetas,%201166,%20Centro,%20Santiago,%20RS,%20Brasil&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full min-h-[380px] border-0"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- FOOTER NATALINO -->
-    <footer class="bg-slate-950 text-slate-400 text-xs py-10 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-6 text-center sm:text-left">
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                
-                <div class="flex items-center gap-3.5 flex-wrap justify-center sm:justify-start">
-                    <img src="logomarcastudiocz.jpg" onerror="this.src='https://placehold.co/200x200/991B1B/FBBF24?text=Studio+CZ'" alt="Logo" class="w-10 h-10 object-contain bg-white rounded-xl p-1 shadow-md">
-                    
-                    <a href="https://www.instagram.com/studiozpersonalizados_/" target="_blank" rel="noopener noreferrer"
-                       class="w-10 h-10 rounded-2xl bg-instagram-official text-white flex items-center justify-center shadow-lg hover:scale-110 transition-all border-2 border-white/60 ig-glow">
-                        <svg class="w-5.5 h-5.5 fill-current text-white drop-shadow-md" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-
-                    <span class="text-white font-extrabold text-sm font-heading">Studio CZ Personalizados • Especial de Natal</span>
+    <!-- RODAPÉ -->
+    <footer class="bg-slate-950 text-slate-300 pt-14 pb-24 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <img src="logomarcastudiocz.jpg" onerror="this.onerror=null;this.src='https://placehold.co/120x120/991B1B/FBBF24?text=CZ'" alt="Studio CZ" class="w-12 h-12 rounded-2xl object-cover border border-natal-gold">
+                    <div>
+                        <h3 class="font-heading font-extrabold text-xl text-white">Studio CZ Personalizados</h3>
+                        <p class="text-xs text-natal-goldLight">Arte, Laser & Sublimação</p>
+                    </div>
                 </div>
-
-                <div class="flex gap-3">
-                    <a href="https://www.instagram.com/studiozpersonalizados_/" target="_blank" class="w-9 h-9 rounded-2xl bg-instagram-official text-white flex items-center justify-center hover:scale-110 transition-transform shadow-md">
-                        <svg class="w-5 h-5 fill-current text-white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                    <a href="https://www.facebook.com/p/Studio-z-personalizados-61586807782396/" target="_blank" class="w-9 h-9 rounded-2xl bg-blue-600 text-white flex items-center justify-center hover:scale-110 transition-transform shadow-md">
-                        <i data-lucide="facebook" class="w-5 h-5"></i>
-                    </a>
-                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Especialistas em transformar momentos especiais em lembranças eternas com acabamento artesanal e tecnologia de gravação a laser.
+                </p>
             </div>
-            <p>© 2026 Studio CZ Personalizados Santiago RS. Desejamos um Feliz Natal e um Próspero Ano Novo!</p>
+
+            <div class="space-y-3">
+                <h4 class="font-heading font-bold text-white text-base">Nosso Endereço</h4>
+                <p class="text-sm text-slate-400">Rua dos Poetas, 1166 — Centro, Santiago - RS</p>
+                <p class="text-xs text-natal-goldLight font-semibold">Retirada na loja e envio para todo o RS.</p>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="font-heading font-bold text-white text-base">Canais Oficiais</h4>
+                <p class="text-sm text-slate-400">WhatsApp: <strong class="text-white">(55) 99938-1134</strong></p>
+                <p class="text-sm text-slate-400">Instagram: <strong class="text-white">@studioczpersonalizados</strong></p>
+                <a :href="getWhatsAppLink('Olá Studio CZ! Gostaria de falar com o atendimento.')" target="_blank"
+                   class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-2xl text-xs mt-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Chamar no WhatsApp Agora</span>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-8 text-center text-xs text-slate-500">
+            © 2026 Studio CZ Personalizados — Todos os direitos reservados.
         </div>
     </footer>
 
-    <!-- WHATSAPP FLUTUANTE -->
-    <div class="fixed bottom-6 right-6 z-50">
-        <a :href="getWhatsAppLink('Olá Studio CZ! Quero saber sobre encomendas de Natal.')" target="_blank"
-           class="bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 transform hover:scale-110 border-2 border-yellow-300 relative group">
-            <i data-lucide="message-circle" class="w-7 h-7"></i>
-            <span class="absolute -top-2 -right-2 text-sm">🎅</span>
-        </a>
+    <!-- MODAL LIGHTBOX (AMPLIAÇÃO DE FOTOS E VÍDEOS EM TELA CHEIA) -->
+    <div x-show="modalOpen" x-cloak x-transition.opacity
+         class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+         @keydown.escape.window="closeModal()">
+        <div class="bg-slate-900 border-2 border-natal-gold/60 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative"
+             @click.outside="closeModal()">
+            <button @click="closeModal()" 
+                    class="absolute top-4 right-4 z-20 bg-natal-red hover:bg-natal-redBright text-white p-2.5 rounded-full shadow-lg transition-transform hover:scale-105">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="bg-black flex items-center justify-center h-[55vh] sm:h-[65vh] p-4">
+                <template x-if="modalData.type === 'video'">
+                    <video :src="modalData.src" controls autoplay class="w-full h-full object-contain rounded-2xl"></video>
+                </template>
+                <template x-if="modalData.type === 'image'">
+                    <img :src="modalData.src" 
+                         @error="handleImageFallback($event, modalData.title)"
+                         :alt="modalData.title" class="w-full h-full object-contain rounded-2xl">
+                </template>
+            </div>
+
+            <div class="p-6 bg-slate-900 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-heading font-extrabold text-xl text-white" x-text="modalData.title"></h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1" x-text="modalData.description"></p>
+                </div>
+                <a :href="getWhatsAppLink('Olá Studio CZ! Vi este item ampliado no site e quero encomendar: ' + modalData.title)" target="_blank"
+                   class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-6 py-3.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Encomendar no WhatsApp</span>
+                </a>
+            </div>
+        </div>
     </div>
 
-    <!-- SCRIPT ALPINE.JS E ÁUDIO -->
     <script>
         document.addEventListener('alpine:init', () => {
             Alpine.data('studioNatalApp', () => ({
                 mobileMenuOpen: false,
                 categoryFilter: 'todos',
+                searchQuery: '',
+                activeVaultIndex: 0,
                 activeSlide: 0,
                 phoneWhatsApp: '555599381134',
+
+                // Modal Lightbox
+                modalOpen: false,
+                // Áudio Natalino (Web Audio API com Autoplay + Desbloqueio na 1ª Interação)
                 isMusicPlaying: false,
+                userPausedManually: false,
+                currentMelody: 'jingle',
+                musicVolume: 0.06,
                 audioCtx: null,
                 musicInterval: null,
+                unlockHandlerBound: null,
 
+                // Simulador
                 simTarget: 'Amigo Secreto (Trabalho/Amigos)',
-                simProduct: 'Kit Especial em Caixa MDF com Caneca',
+                simProduct: 'Bolas de Natal com Foto & Neve',
                 simDetails: '',
 
                 countdown: { days: '00', hours: '00', minutes: '00', seconds: '00' },
 
-                slides: [
+                // Codifica espaços e parênteses para URLs locais e Vercel
+                getMediaUrl(filename, isVideo = false) {
+                    if (!filename) return '';
+                    const encoded = encodeURI(filename);
+                    return isVideo ? `${encoded}#t=0.5` : encoded;
+                },
+
+                // Gera capa SVG elegante caso o arquivo local ainda não esteja presente no preview online
+                createPosterDataUri(title, bgHex = '#7F1D1D') {
+                    const safeTitle = (title || 'Studio CZ').replace(/[<>&"']/g, '').substring(0, 34);
+                    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+                        <defs>
+                            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="${bgHex}"/>
+                                <stop offset="100%" stop-color="#0F172A"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="600" height="600" fill="url(#g)"/>
+                        <rect x="24" y="24" width="552" height="552" rx="28" fill="none" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="2"/>
+                        <text x="300" y="275" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FBBF24" text-anchor="middle" letter-spacing="3">STUDIO CZ PERSONALIZADOS</text>
+                        <text x="300" y="315" font-family="sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">${safeTitle}</text>
+                    </svg>`;
+                    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+                },
+
+                handleImageFallback(event, title) {
+                    event.target.onerror = null;
+                    event.target.src = this.createPosterDataUri(title, '#991B1B');
+                },
+
+                openModal(data) {
+                    this.modalData = data;
+                    this.modalOpen = true;
+                    this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                },
+
+                closeModal() {
+                    this.modalOpen = false;
+                    this.modalData = { type: 'image', src: '', title: '', description: '' };
+                },
+
+                toggleVault(idx) {
+                    this.activeVaultIndex = (this.activeVaultIndex === idx) ? null : idx;
+                    this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                },
+
+                // COFRES TEMÁTICOS CLICÁVEIS (COM FOTOS REAIS + VÍDEOS)
+                vaults: [
                     {
-                        tag: '🎄 Vitrine Encantada',
-                        title: 'Garrafas Térmicas & Taças de Brinde',
-                        description: 'Linha completa em exposição no ateliê para comemorar as festas com muito estilo.',
-                        image: 'studiocz9.jpg',
-                        targetSection: '#garrafas-natal'
+                        title: 'Cofre Natal & Amigo Secreto',
+                        subtitle: 'Bolas com foto e neve, canecas Papai Noel, toalhas e mimos.',
+                        items: [
+                            { title: 'Bola de Natal Mãe e Bebê', description: 'Esfera acrílica com foto, neve artificial e strass dourado.', image: 'WhatsApp Image 2026-11-23 at 10.42.08 PM (1).jpeg' },
+                            { title: 'Bola de Natal Casal', description: 'Lembrança natalina personalizada com laço de cetim.', image: 'WhatsApp Image 2026-11-23 at 10.42.08 PM.jpeg' },
+                            { title: 'Bolas de Natal (Vídeo Detalhe)', description: 'Movimento da neve artificial e brilho das pedrarias.', video: 'WhatsApp Video 2026-11-23 at 10.36.51 PM.mp4' },
+                            { title: 'Canecas Tampa Papai Noel', description: 'Tampa em bambu com Papai Noel 3D e colher na alça.', video: 'WhatsApp Video 2026-11-23 at 10.41.54 PM.mp4' },
+                            { title: 'Toalha Personalizada com Foto', description: 'Toalha de rosto/mão estampada em alta definição.', image: 'WhatsApp Image 2026-11-23 at 11.20.40 PM (1).jpeg' },
+                            { title: 'Caneca Mãe com Trufas Chocoá', description: 'Embalada para presente com laço e trufas.', image: 'WhatsApp Image 2026-11-23 at 11.20.42 PM.jpeg' },
+                            { title: 'Copo Térmico Rosa Dia das Mães', description: 'Gravação a laser permanente com frase afetiva.', image: 'WhatsApp Image 2026-11-23 at 11.20.44 PM.jpeg' },
+                            { title: 'Caixinha Mimo MDF Laço Rosa', description: 'Tag Irmã, Prima e Comadre com mensagem interna.', image: 'WhatsApp Image 2026-11-23 at 11.20.45 PM.jpeg' }
+                        ]
                     },
                     {
-                        tag: '🎁 Amigo Secreto',
-                        title: 'Canecas e Almofadas Festivas',
-                        description: 'Mimos aconchegantes e personalizados que aquecem o coração no Amigo Secreto.',
-                        image: 'studiocz10.jpg',
-                        targetSection: '#almofadas-natal'
+                        title: 'Cofre Taças, Copos & Cuias',
+                        subtitle: 'Gravação a laser permanente em cuias, taças térmicas 2 em 1 e garrafas.',
+                        items: [
+                            { title: 'Taça Gin Verde Menta Laser', description: 'Acabamento acetinado gravado a laser (Thais).', image: 'WhatsApp Image 2026-11-23 at 10.52.15 PM.jpeg' },
+                            { title: 'Taça Gin Branca 2 em 1 Laser', description: 'Diretora Eduna Friggi em frente à logo da loja.', image: 'WhatsApp Image 2026-11-23 at 11.20.41 PM.jpeg' },
+                            { title: 'Garrafas Stanley Laser', description: 'Gravação personalizada FormFlowbyAM.', image: 'WhatsApp Image 2026-11-23 at 11.14.32 PM.jpeg' },
+                            { title: 'Cuia Chimarrão Med. Veterinária', description: 'Gravação a laser personalizada (Flavia).', image: 'WhatsApp Image 2026-11-23 at 11.14.33 PM (2).jpeg' },
+                            { title: 'Cuia Fábrica de Gaiteiros', description: 'Gravação a laser de brasão cultural.', image: 'WhatsApp Image 2026-11-23 at 11.11.56 PM (2).jpeg' },
+                            { title: 'Cuia Retrato Ilustrado Laser', description: 'Foto gravada a laser direto na cuia.', image: 'WhatsApp Image 2026-11-23 at 11.14.37 PM (1).jpeg' },
+                            { title: 'Kit Parceiro Bella Mistura', description: 'Cuia e copo térmico gravados a laser.', image: 'WhatsApp Image 2026-11-23 at 11.14.37 PM.jpeg' },
+                            { title: 'Taça Vidro Caminhão Scania', description: 'Gravação detalhada de veículo em taça.', image: 'WhatsApp Image 2026-11-23 at 11.14.56 PM.jpeg' }
+                        ]
                     },
                     {
-                        tag: '❤️ Presentes Afetivos',
-                        title: 'Quadros Polaroid de Natal',
-                        description: 'Eternize os melhores momentos do ano em quadros com fotos polaroid e prendedores de madeira.',
-                        image: 'studiocz2.jpg',
-                        targetSection: '#polaroid-natal'
+                        title: 'Cofre Canecas, Cestas & Casais',
+                        subtitle: 'Cestas românticas, placas Spotify, azulejos, almofadas e canecas.',
+                        items: [
+                            { title: 'Cesta Bandeja MDF Casal', description: 'Évellyn e Eduardo com fotos e mimos.', image: 'WhatsApp Image 2026-11-23 at 11.20.39 PM.jpeg' },
+                            { title: 'Cesta Quadro Amor & Cervejas', description: 'Quadro mosaico de fotos, chocolates e cervejas.', image: 'WhatsApp Image 2026-11-23 at 11.20.42 PM (1).jpeg' },
+                            { title: 'Placa Acrílica Spotify', description: 'Música Tantos Mares com foto do casal.', image: 'WhatsApp Image 2026-11-23 at 11.12.05 PM (1).jpeg' },
+                            { title: 'Placa Azulejo Romântico', description: 'Colagem de viagens e frases (Bruno).', image: 'WhatsApp Image 2026-11-23 at 11.11.43 PM.jpeg' },
+                            { title: 'Caneca Interior Rosa Com Amor', description: 'Acabamento delicado com alça e interior rosa.', image: 'WhatsApp Image 2026-11-23 at 11.11.44 PM (1).jpeg' },
+                            { title: 'Caneca Casal na Praia', description: 'Estampa fotográfica em alta definição.', image: 'WhatsApp Image 2026-11-23 at 11.11.44 PM.jpeg' },
+                            { title: 'Caneca Brigada Militar', description: 'Com colher vermelha e brasão institucional.', image: 'WhatsApp Image 2026-11-23 at 11.14.33 PM (3).jpeg' },
+                            { title: 'Almofada Casamento Embalada', description: 'Lavínia e Murilo embalada com laço.', image: 'WhatsApp Image 2026-11-23 at 11.20.44 PM (2).jpeg' }
+                        ]
                     },
                     {
-                        tag: '🪵 Tradição Gaúcha',
-                        title: 'Cuias Gravadas a Laser para Fim de Ano',
-                        description: 'Cuias de alta qualidade gravadas com nomes, frases gaúchas e artes especiais de Natal.',
-                        image: 'studiocz1.jpg',
-                        targetSection: '#cuias-natal'
+                        title: 'Cofre Kits MDF, Festas & Empresas',
+                        subtitle: 'Formaturas, batizados, festas infantis, canetas executivas e brindes.',
+                        items: [
+                            { title: 'Kit Luxo Formatura MDF', description: 'Espumante, taças, caneta e porta-retrato.', image: 'WhatsApp Image 2026-11-23 at 11.14.35 PM (1).jpeg' },
+                            { title: 'Caixa MDF Dia dos Pais Aberta', description: 'Primeiro Dia dos Pais com itens personalizados.', image: 'WhatsApp Image 2026-11-23 at 11.11.57 PM (1).jpeg' },
+                            { title: 'Convite Padrinhos Mini Terço', description: 'Caixa convite delicada (Annelyse).', image: 'WhatsApp Image 2026-11-23 at 11.11.56 PM.jpeg' },
+                            { title: 'Sacolinhas Guerreiras K-Pop', description: 'Festa Larah 5 Anos em alta definição.', image: 'WhatsApp Image 2026-11-23 at 11.20.42 PM (2).jpeg' },
+                            { title: 'Cachepôs Suculentas BTS', description: 'Lembrancinhas vivas Jéssica 29 anos.', image: 'WhatsApp Image 2026-11-23 at 10.51.43 PM (2).jpeg' },
+                            { title: 'Caneta Bambu com Estojo', description: 'Brinde executivo sustentável gravado a laser.', image: 'WhatsApp Image 2026-11-23 at 10.51.42 PM.jpeg' },
+                            { title: 'Copo Corporativo Supermercado', description: 'De Bom Supermercado gravado a laser.', image: 'WhatsApp Image 2026-11-23 at 11.20.44 PM (1).jpeg' },
+                            { title: 'Copos Rosa Drogaria Guadalupe', description: 'Campanha corporativa gravada a laser.', image: 'WhatsApp Image 2026-11-23 at 11.20.40 PM.jpeg' }
+                        ]
                     }
                 ],
 
-                init() {
-                    this.startCarousel();
-                    this.updateCountdown();
-                    setInterval(() => this.updateCountdown(), 1000);
-                    setTimeout(() => lucide.createIcons(), 100);
-                    this.attemptAutoPlayMusic();
-                },
-
-                attemptAutoPlayMusic() {
-                    this.startMusic();
-                    const unlockAudio = () => {
-                        if (!this.isMusicPlaying) {
-                            this.startMusic();
-                        }
-                        window.removeEventListener('click', unlockAudio);
-                        window.removeEventListener('touchstart', unlockAudio);
-                        window.removeEventListener('keydown', unlockAudio);
-                        window.removeEventListener('scroll', unlockAudio);
-                    };
-                    window.addEventListener('click', unlockAudio, { once: true });
-                    window.addEventListener('touchstart', unlockAudio, { once: true });
-                    window.addEventListener('keydown', unlockAudio, { once: true });
-                    window.addEventListener('scroll', unlockAudio, { once: true });
-                },
-
-                toggleMusic() {
-                    if (this.isMusicPlaying) {
-                        this.stopMusic();
-                    } else {
-                        this.startMusic();
+                // SLIDES DO CARROSSEL PRINCIPAL (FOTOS REAIS E VÍDEOS)
+                slides: [
+                    {
+                        tag: 'Especial de Natal',
+                        title: 'Bolas de Natal Personalizadas com Foto & Neve',
+                        description: 'Esferas acrílicas recheadas com neve artificial, foto frente e verso, acabamento em strass dourado e laço de cetim.',
+                        image: 'WhatsApp Image 2026-11-23 at 10.42.08 PM (1).jpeg',
+                        targetSection: '#produtos',
+                        filter: 'natal-mimos'
+                    },
+                    {
+                        tag: 'Gravação a Laser',
+                        title: 'Taças Térmicas & Garrafas Personalizadas',
+                        description: 'Acabamento acetinado perolado e gravação a laser permanente para presentes sofisticados e brindes executivos.',
+                        image: 'WhatsApp Image 2026-11-23 at 10.52.15 PM.jpeg',
+                        targetSection: '#produtos',
+                        filter: 'cuias-termicos'
+                    },
+                    {
+                        tag: 'Formatura & Luxo',
+                        title: 'Caixas MDF Gravadas a Laser com Espumante & Taças',
+                        description: 'Kits completos sob medida com ilustração gravada na tampa, caneta executiva no estojo e taças celebrativas.',
+                        image: 'WhatsApp Image 2026-11-23 at 11.14.35 PM (1).jpeg',
+                        targetSection: '#produtos',
+                        filter: 'kits-luxo'
+                    },
+                    {
+                        tag: 'Presentes Românticos',
+                        title: 'Cestas, Placas Acrílicas Spotify & Azulejos',
+                        description: 'Eternize músicas, datas e fotos especiais em placas acrílicas cristalinas, azulejos e cestas temáticas.',
+                        image: 'WhatsApp Image 2026-11-23 at 11.20.39 PM.jpeg',
+                        targetSection: '#produtos',
+                        filter: 'canecas-afetivos'
                     }
-                },
+                ],
 
-                startMusic() {
-                    try {
-                        const AudioContext = window.AudioContext || window.webkitAudioContext;
-                        if (!this.audioCtx) {
-                            this.audioCtx = new AudioContext();
-                        }
-                        if (this.audioCtx.state === 'suspended') {
-                            this.audioCtx.resume();
-                        }
+                // CATÁLOGO COMPLETO: TODAS AS 54 FOTOS (.jpeg) + TODOS OS 28 VÍDEOS (.mp4)
+                catalogItems: [
+                    // === NATAL & AMIGO SECRETO (FOTOS + VÍDEOS) ===
+                    { category: 'natal-mimos', badge: 'Destaque Natal', badgeClass: 'bg-natal-red border border-yellow-300', title: 'Bola de Natal Personalizada Mãe e Bebê', description: 'Esfera acrílica com foto, neve artificial, pedrarias douradas e laço de cetim.', image: 'WhatsApp Image 2026-11-23 at 10.42.08 PM (1).jpeg' },
+                    { category: 'natal-mimos', badge: 'Destaque Natal', badgeClass: 'bg-natal-red border border-yellow-300', title: 'Bola de Natal Personalizada Casal', description: 'Lembrança natalina eterna com foto do casal e acabamento artesanal.', image: 'WhatsApp Image 2026-11-23 at 10.42.08 PM.jpeg' },
+                    { category: 'natal-mimos', badge: 'Vídeo Natal', badgeClass: 'bg-amber-700', title: 'Bolas de Natal com Foto & Neve (Vídeo)', description: 'Veja o brilho das pedrarias douradas e o movimento da neve interna.', video: 'WhatsApp Video 2026-11-23 at 10.36.51 PM.mp4' },
+                    { category: 'natal-mimos', badge: 'Edição Natal', badgeClass: 'bg-natal-red border border-yellow-300', title: 'Canecas com Tampa de Papai Noel & Colher', description: 'Tampa em bambu com Papai Noel 3D e colher combinando na alça.', video: 'WhatsApp Video 2026-11-23 at 10.41.54 PM.mp4' },
+                    { category: 'natal-mimos', badge: 'Mimo Presente', badgeClass: 'bg-pink-700', title: 'Toalha de Rosto Personalizada Dia das Mães', description: 'Toalha macia com barrado estampado em alta definição com foto.', image: 'WhatsApp Image 2026-11-23 at 11.20.40 PM (1).jpeg' },
+                    { category: 'natal-mimos', badge: 'Kit Trufas', badgeClass: 'bg-amber-800', title: 'Caneca Mãe com Trufas Chocoá Embalada', description: 'Caneca personalizada acompanhada de trufas embalada com laço.', image: 'WhatsApp Image 2026-11-23 at 11.20.42 PM.jpeg' },
+                    { category: 'natal-mimos', badge: 'Laser Afetivo', badgeClass: 'bg-rose-700', title: 'Copo Térmico Rosa Feliz Dia das Mães', description: 'Copo inox com tampa e gravação a laser permanente.', image: 'WhatsApp Image 2026-11-23 at 11.20.44 PM.jpeg' },
+                    { category: 'natal-mimos', badge: 'Mimo MDF', badgeClass: 'bg-pink-600', title: 'Caixinha Mimo MDF Laço Rosa Irmã Prima e Comadre', description: 'Caixinha presenteável com tag personalizada e laço de cetim.', image: 'WhatsApp Image 2026-11-23 at 11.20.45 PM.jpeg' },
+                    { category: 'natal-mimos', badge: 'Vídeo Mimo', badgeClass: 'bg-pink-800', title: 'Caixinha Mimo MDF com Mensagem Interna', description: 'Abertura mostrando dedicatória gravada na tampa interna (Te amo!).', video: 'WhatsApp Video 2026-11-23 at 11.20.40 PM.mp4' },
 
-                        this.isMusicPlaying = true;
-                        const notes = [
-                            { f: 659.25, d: 0.3 }, { f: 659.25, d: 0.3 }, { f: 659.25, d: 0.6 },
-                            { f: 659.25, d: 0.3 }, { f: 659.25, d: 0.3 }, { f: 659.25, d: 0.6 },
-                            { f: 659.25, d: 0.3 }, { f: 783.99, d: 0.3 }, { f: 523.25, d: 0.3 }, { f: 587.33, d: 0.3 }, { f: 659.25, d: 0.9 },
-                            { f: 698.46, d: 0.3 }, { f: 698.46, d: 0.3 }, { f: 698.46, d: 0.45 }, { f: 698.46, d: 0.3 },
-                            { f: 698.46, d: 0.3 }, { f: 659.25, d: 0.3 }, { f: 659.25, d: 0.3 }, { f: 659.25, d: 0.3 },
-                            { f: 659.25, d: 0.3 }, { f: 587.33, d: 0.3 }, { f: 587.33, d: 0.3 }, { f: 659.25, d: 0.3 }, { f: 587.33, d: 0.6 }, { f: 783.99, d: 0.6 }
-                        ];
+                    // === TAÇAS, COPOS & CUIAS LASER (FOTOS + VÍDEOS) ===
+                    { category: 'cuias-termicos', badge: 'Novidade Laser', badgeClass: 'bg-emerald-700', title: 'Taça Gin Verde Menta Perolada Laser Thais', description: 'Taça térmica acetinada com gravação a laser de altíssima definição.', image: 'WhatsApp Image 2026-11-23 at 10.52.15 PM.jpeg' },
+                    { category: 'cuias-termicos', badge: '2 em 1 Laser', badgeClass: 'bg-slate-900', title: 'Taça Gin Branca Laser Diretora Eduna Friggi', description: 'Taça térmica branca gravada a laser com haste rosqueável.', image: 'WhatsApp Image 2026-11-23 at 11.20.41 PM.jpeg' },
+                    { category: 'cuias-termicos', badge: 'Térmicos Laser', badgeClass: 'bg-teal-800', title: 'Garrafas Térmicas Stanley Laser FormFlowbyAM', description: 'Gravação rotativa permanente em garrafas térmicas de alta performance.', image: 'WhatsApp Image 2026-11-23 at 11.14.32 PM.jpeg' },
+                    { category: 'cuias-termicos', badge: 'Cuia Profissão', badgeClass: 'bg-amber-900', title: 'Cuia Chimarrão Medicina Veterinária Flavia', description: 'Gravação a laser personalizada com brasão da profissão e nome.', image: 'WhatsApp Image 2026-11-23 at 11.14.33 PM (2).jpeg' },
+                    { category: 'cuias-termicos', badge: 'Cuia Cultural', badgeClass: 'bg-amber-800', title: 'Cuia de Chimarrão Fábrica de Gaiteiros', description: 'Gravação artística a laser com brasão institucional.', image: 'WhatsApp Image 2026-11-23 at 11.11.56 PM (2).jpeg' },
+                    { category: 'cuias-termicos', badge: 'Cuia Laser', badgeClass: 'bg-amber-900', title: 'Cuia de Chimarrão Gravada Éte', description: 'Brasão floral gravado a laser diretamente na máquina do ateliê.', image: 'WhatsApp Image 2026-11-23 at 11.20.41 PM (1).jpeg' },
+                    { category: 'cuias-termicos', badge: 'Retrato Laser', badgeClass: 'bg-amber-700', title: 'Cuia Chimarrão Retrato Ilustrado Dia dos Pais', description: 'Ilustração fotográfica gravada a laser permanente na cuia.', image: 'WhatsApp Image 2026-11-23 at 11.14.37 PM (1).jpeg' },
+                    { category: 'cuias-termicos', badge: 'Kit Parceiro', badgeClass: 'bg-slate-800', title: 'Kit Parceiro Bella Mistura Cuia e Copo Térmico', description: 'Conjunto personalizado a laser para chimarrão e tereré.', image: 'WhatsApp Image 2026-11-23 at 11.14.37 PM.jpeg' },
+                    { category: 'cuias-termicos', badge: 'Taça Cristal', badgeClass: 'bg-indigo-800', title: 'Taça de Vidro Gravada Caminhão Scania', description: 'Gravação detalhada de caminhão e homenagem em taça de vidro.', image: 'WhatsApp Image 2026-11-23 at 11.14.56 PM.jpeg' },
+                    { category: 'cuias-termicos', badge: 'Bastidores Laser', badgeClass: 'bg-slate-900', title: 'Dupla de Taças de Espumante na Máquina Laser', description: 'Processo de gravação a laser em taças de espumante para eventos.', image: 'WhatsApp Image 2026-11-23 at 11.14.33 PM.jpeg' },
+                    { category: 'cuias-termicos', badge: 'Bastidores Laser', badgeClass: 'bg-slate-900', title: 'Bastidores Gravação Laser na Máquina Mecolour', description: 'Precisão milimétrica no equipamento rotativo do estúdio.', image: 'WhatsApp Image 2026-11-23 at 11.14.33 PM (1).jpeg' },
+                    { category: 'cuias-termicos', badge: 'Vídeo Laser', badgeClass: 'bg-emerald-800', title: 'Taça Térmica Verde Metálico (Vídeo)', description: 'Brilho acetinado da taça gravada a laser.', video: 'WhatsApp Video 2026-11-23 at 10.52.14 PM.mp4' },
+                    { category: 'cuias-termicos', badge: 'Vídeo Pastel', badgeClass: 'bg-teal-700', title: 'Garrafa Térmica Verde Pastel com Canudo (Vídeo)', description: 'Garrafa térmica com alça, canudo e nome gravado a laser (Cecy).', video: 'WhatsApp Video 2026-11-23 at 10.52.13 PM.mp4' },
+                    { category: 'cuias-termicos', badge: 'Vídeo 2 em 1', badgeClass: 'bg-slate-900', title: 'Demonstração Taça 2 em 1 + Caneta Bambu', description: 'Veja como a haste desrosqueia transformando a taça em copo.', video: 'WhatsApp Video 2026-11-23 at 11.20.46 PM.mp4' },
+                    { category: 'cuias-termicos', badge: 'Vídeo Taça', badgeClass: 'bg-slate-900', title: 'Taça de Gin Preta Personalizada a Laser', description: 'Gravação dourada/prateada de logotipo em taça preta.', video: 'WhatsApp Video 2026-11-23 at 10.37.02 PM.mp4' },
+                    { category: 'cuias-termicos', badge: 'Vídeo Espumante', badgeClass: 'bg-indigo-700', title: 'Taça de Espumante Dra. Jessika (Vídeo)', description: 'Símbolo da Medicina e nome gravados a laser.', video: 'WhatsApp Video 2026-11-23 at 10.37.14 PM.mp4' },
+                    { category: 'cuias-termicos', badge: 'Vídeo Cuia', badgeClass: 'bg-amber-800', title: 'Cuia Chimarrão Retrato na Máquina (Vídeo)', description: 'Detalhes da gravação fotográfica na cuia.', video: 'WhatsApp Video 2026-11-23 at 11.14.37 PM.mp4' },
+                    { category: 'cuias-termicos', badge: 'Vídeo Detalhe', badgeClass: 'bg-slate-800', title: 'Fundo Diamantado Taça Térmica (Vídeo)', description: 'Detalhe interno do acabamento térmico.', video: 'WhatsApp Video 2026-11-23 at 11.20.40 PM (1).mp4' },
 
-                        let noteIdx = 0;
-                        const playNextNote = () => {
-                            if (!this.isMusicPlaying || !this.audioCtx) return;
-                            const current = notes[noteIdx];
-                            const osc = this.audioCtx.createOscillator();
-                            const gain = this.audioCtx.createGain();
+                    // === CANECAS, ALMOFADAS, PLACAS & CESTAS (FOTOS + VÍDEOS) ===
+                    { category: 'canecas-afetivos', badge: 'Cesta Romântica', badgeClass: 'bg-natal-red', title: 'Cesta Romântica Bandeja MDF Évellyn e Eduardo', description: 'Bandeja personalizada com fotos do casal, caneca e mimos.', image: 'WhatsApp Image 2026-11-23 at 11.20.39 PM.jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Cesta Casal', badgeClass: 'bg-natal-red', title: 'Cesta Romântica Quadro Amor Chocolates e Cervejas', description: 'Quadro mosaico de fotos, chocolates e cervejas especiais.', image: 'WhatsApp Image 2026-11-23 at 11.20.42 PM (1).jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Placa Spotify', badgeClass: 'bg-emerald-700', title: 'Placa Acrílica Spotify Tantos Mares', description: 'Placa cristalina com código interativo Spotify e foto do casal.', image: 'WhatsApp Image 2026-11-23 at 11.12.05 PM (1).jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Azulejo Foto', badgeClass: 'bg-rose-800', title: 'Placa Azulejo Romântico Casal Bruno', description: 'Mosaico de fotos de viagens e frases afetivas com suporte.', image: 'WhatsApp Image 2026-11-23 at 11.11.43 PM.jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Caneca Rosa', badgeClass: 'bg-pink-600', title: 'Caneca Interior Rosa Com Amor', description: 'Porcelana com interior e alça rosa e arte personalizada.', image: 'WhatsApp Image 2026-11-23 at 11.11.44 PM (1).jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Caneca Foto', badgeClass: 'bg-sky-700', title: 'Caneca Casal na Praia', description: 'Sublimação brilhante de alta durabilidade com foto.', image: 'WhatsApp Image 2026-11-23 at 11.11.44 PM.jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Institucional', badgeClass: 'bg-red-800', title: 'Caneca com Colher Vermelha Brigada Militar', description: 'Brasão oficial com alça e colher vermelha.', image: 'WhatsApp Image 2026-11-23 at 11.14.33 PM (3).jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Caneca Colher', badgeClass: 'bg-blue-900', title: 'Caneca Colher Azul Marinho Foto e Corações', description: 'Acabamento com colher acoplada e efeito aquarela.', image: 'WhatsApp Image 2026-11-23 at 11.20.43 PM (2).jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Aniversário', badgeClass: 'bg-indigo-800', title: 'Caneca Aniversário Rafaelly Tamily', description: 'Dedicação especial com foto e interior azul marinho.', image: 'WhatsApp Image 2026-11-23 at 11.20.46 PM.jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Casamento', badgeClass: 'bg-amber-700', title: 'Almofada Casamento Lavínia e Murilo Embalada', description: 'Almofada fotográfica embalada com laço para presente.', image: 'WhatsApp Image 2026-11-23 at 11.20.44 PM (2).jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Dia dos Pais', badgeClass: 'bg-sky-800', title: 'Almofada Personalizada Dia dos Pais Embalada', description: 'Estampa vibrante com foto e homenagem especial.', image: 'WhatsApp Image 2026-11-23 at 11.14.38 PM.jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Porta-Retrato', badgeClass: 'bg-rose-700', title: 'Porta-Retrato Madeira Coração Geométrico Acrílico', description: 'Base em madeira com foto e coração 3D vermelho.', image: 'WhatsApp Image 2026-11-23 at 11.14.36 PM (2).jpeg' },
+                    { category: 'canecas-afetivos', badge: 'Vídeo Caneca', badgeClass: 'bg-slate-900', title: 'Caneca Preta com Colher Dinda Fran (Vídeo)', description: 'Giro em 360 graus mostrando foto e dedicatória.', video: 'WhatsApp Video 2026-11-23 at 10.10.43 PM.mp4' },
+                    { category: 'canecas-afetivos', badge: 'Vídeo Caneca', badgeClass: 'bg-blue-800', title: 'Caneca Azul Marinho 360 Graus (Vídeo)', description: 'Detalhes da arte e foto em alta definição.', video: 'WhatsApp Video 2026-11-23 at 11.20.42 PM.mp4' },
+                    { category: 'canecas-afetivos', badge: 'Vídeo Azulejo', badgeClass: 'bg-rose-800', title: 'Azulejo Fotográfico Romântico (Vídeo)', description: 'Brilho vitrificado e colagem de fotos.', video: 'WhatsApp Video 2026-11-23 at 11.11.50 PM.mp4' },
+                    { category: 'canecas-afetivos', badge: 'Vídeo Almofada', badgeClass: 'bg-sky-800', title: 'Almofada Frente e Verso Papai da Yasmin (Vídeo)', description: 'Mostrando os dois lados estampados.', video: 'WhatsApp Video 2026-11-23 at 11.14.38 PM.mp4' },
+                    { category: 'canecas-afetivos', badge: 'Vídeo Display', badgeClass: 'bg-amber-700', title: 'Display de Madeira com 3 Fotos (Vídeo)', description: 'Suporte artesanal em madeira para 3 fotos.', video: 'WhatsApp Video 2026-11-23 at 11.20.45 PM.mp4' },
 
-                            osc.type = 'sine';
-                            osc.frequency.setValueAtTime(current.f, this.audioCtx.currentTime);
-                            gain.gain.setValueAtTime(0.08, this.audioCtx.currentTime);
-                            gain.gain.exponentialRampToValueAtTime(0.0001, this.audioCtx.currentTime + current.d);
+                    // === KITS MDF, FORMATURAS & BATIZADOS (FOTOS + VÍDEOS) ===
+                    { category: 'kits-luxo', badge: 'Formatura Luxo', badgeClass: 'bg-amber-700', title: 'Kit Luxo Formatura MDF Espumante e Taças', description: 'Caixa gravada a laser com mini espumante, taças, caneta e foto.', image: 'WhatsApp Image 2026-11-23 at 11.14.35 PM (1).jpeg' },
+                    { category: 'kits-luxo', badge: 'Tampa Laser', badgeClass: 'bg-amber-800', title: 'Tampa Caixa MDF Gravada Formatura Anna Carolina', description: 'Ilustração da formanda e curso gravados a laser.', image: 'WhatsApp Image 2026-11-23 at 11.14.36 PM (3).jpeg' },
+                    { category: 'kits-luxo', badge: 'Taças Embaladas', badgeClass: 'bg-amber-700', title: 'Taças de Espumante Formatura Anna Carolina Embaladas', description: 'Acabamento com laço e etiqueta personalizada.', image: 'WhatsApp Image 2026-11-23 at 11.14.32 PM (1).jpeg' },
+                    { category: 'kits-luxo', badge: 'Caixa MDF', badgeClass: 'bg-amber-900', title: 'Caixa MDF Gravada a Laser Alice e Tiago', description: 'Gravação artística personalizada na tampa em MDF.', image: 'WhatsApp Image 2026-11-23 at 11.12.06 PM.jpeg' },
+                    { category: 'kits-luxo', badge: 'Dia dos Pais', badgeClass: 'bg-blue-900', title: 'Caixa Presente MDF Primeiro Dia dos Pais Aberta', description: 'Kit completo personalizado em caixa rígida com palha.', image: 'WhatsApp Image 2026-11-23 at 11.11.57 PM (1).jpeg' },
+                    { category: 'kits-luxo', badge: 'Caixa Laço', badgeClass: 'bg-blue-800', title: 'Caixa Presente MDF Dia dos Pais Fechada Laço Azul', description: 'Apresentação impecável com laço de cetim azul.', image: 'WhatsApp Image 2026-11-23 at 11.11.57 PM.jpeg' },
+                    { category: 'kits-luxo', badge: 'Batizado', badgeClass: 'bg-sky-700', title: 'Convite de Padrinhos com Mini Terço Annelyse', description: 'Caixinha convite delicada com mensagem e mini terço.', image: 'WhatsApp Image 2026-11-23 at 11.11.56 PM.jpeg' },
+                    { category: 'kits-luxo', badge: 'Vídeo Formatura', badgeClass: 'bg-amber-700', title: 'Caixa Luxo Formatura Completa (Vídeo)', description: 'Tour pelos itens internos do kit de formatura.', video: 'WhatsApp Video 2026-11-23 at 11.14.35 PM.mp4' },
+                    { category: 'kits-luxo', badge: 'Vídeo Bodas', badgeClass: 'bg-yellow-700', title: 'Kit Caixa Luxo Bodas de Ouro 50 Anos (Vídeo)', description: 'Caixa MDF gravada, vinho rotulado e taças de cristal.', video: 'WhatsApp Video 2026-11-23 at 10.10.38 PM.mp4' },
+                    { category: 'kits-luxo', badge: 'Vídeo Fé', badgeClass: 'bg-blue-800', title: 'Kit Nossa Senhora de Guadalupe com Vela (Vídeo)', description: 'Imagem com terço, vela aromática personalizada e cartão.', video: 'WhatsApp Video 2026-11-23 at 10.37.11 PM.mp4' },
+                    { category: 'kits-luxo', badge: 'Vídeo 1 Aninho', badgeClass: 'bg-emerald-700', title: 'Caixa MDF com Fecho Metálico Dino (Vídeo)', description: 'Kit completo com caderno fotográfico, caneca e cartão.', video: 'WhatsApp Video 2026-11-23 at 10.41.58 PM.mp4' },
+                    { category: 'kits-luxo', badge: 'Vídeo Diretora', badgeClass: 'bg-purple-800', title: 'Kit Diretora: Taça + Agenda + Caneta (Vídeo)', description: 'Conjunto executivo floral personalizado.', video: 'WhatsApp Video 2026-11-23 at 11.20.39 PM.mp4' },
 
-                            osc.connect(gain);
-                            gain.connect(this.audioCtx.destination);
-                            osc.start();
-                            osc.stop(this.audioCtx.currentTime + current.d);
+                    // === FESTAS, PAPELARIA & CORPORATIVO (FOTOS + VÍDEOS) ===
+                    { category: 'festas-corporativo', badge: 'Sacolinhas Festa', badgeClass: 'bg-fuchsia-700', title: 'Sacolinhas de Festa Guerreiras K-Pop Larah 5 Anos', description: 'Pirâmide de sacolinhas personalizadas em alta resolução.', image: 'WhatsApp Image 2026-11-23 at 11.20.42 PM (2).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Detalhe Festa', badgeClass: 'bg-purple-700', title: 'Sacolinha Guerreiras K-Pop Detalhe', description: 'Acabamento brilhante e alça resistente.', image: 'WhatsApp Image 2026-11-23 at 11.20.43 PM (1).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Lembrancinha Viva', badgeClass: 'bg-emerald-700', title: 'Cachepôs com Suculentas BTS Jéssica 29 Anos', description: 'Mini suculentas naturais com cachepôs personalizados.', image: 'WhatsApp Image 2026-11-23 at 10.51.43 PM (2).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Papelaria Festa', badgeClass: 'bg-purple-700', title: 'Bloquinhos Espiral BTS Jéssica 29 Anos', description: 'Bloquinhos personalizados com capa dura temática.', image: 'WhatsApp Image 2026-11-23 at 10.51.43 PM (1).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Verso Bloquinho', badgeClass: 'bg-violet-700', title: 'Bloquinho BTS Verso Minimalista', description: 'Acabamento frente e verso personalizado.', image: 'WhatsApp Image 2026-11-23 at 10.51.49 PM (1).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Infantil', badgeClass: 'bg-green-700', title: 'Chinelos Baby Dinossauros Pedro Ernesto', description: 'Chinelos infantis com elástico e estampa exclusiva.', image: 'WhatsApp Image 2026-11-23 at 10.42.08 PM (2).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Caderno Foto', badgeClass: 'bg-emerald-800', title: 'Caderninho Agenda Pedro Ernesto 1 Aninho', description: 'Capa personalizada com foto e tema dinossauros.', image: 'WhatsApp Image 2026-11-23 at 10.42.10 PM.jpeg' },
+                    { category: 'festas-corporativo', badge: 'Chaveiros', badgeClass: 'bg-pink-700', title: 'Chaveiros Bóton com Tassel e Pérola Glaucia e Aline', description: 'Lembrancinha delicada com pingente tassel e pérola.', image: 'WhatsApp Image 2026-11-23 at 11.11.56 PM (1).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Corporativo Laser', badgeClass: 'bg-slate-900', title: 'Copo Térmico Rosa Corporativo De Bom Supermercado', description: 'Brinde empresarial gravado a laser com logomarca.', image: 'WhatsApp Image 2026-11-23 at 11.20.44 PM (1).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Campanha Empresa', badgeClass: 'bg-rose-800', title: 'Copos Térmicos Rosa Drogaria Guadalupe', description: 'Produção em lote com gravação a laser para empresas.', image: 'WhatsApp Image 2026-11-23 at 11.20.40 PM.jpeg' },
+                    { category: 'festas-corporativo', badge: 'Caneta Bambu', badgeClass: 'bg-amber-800', title: 'Caneta Ecológica de Bambu com Estojo', description: 'Gravação a laser permanente em bambu natural.', image: 'WhatsApp Image 2026-11-23 at 10.51.42 PM.jpeg' },
+                    { category: 'festas-corporativo', badge: 'Caneta Executiva', badgeClass: 'bg-emerald-800', title: 'Caneta Metálica Verde Esmeralda Laser', description: 'Acabamento metálico sofisticado com nome gravado.', image: 'WhatsApp Image 2026-11-23 at 10.51.42 PM (1).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Brindes Laser', badgeClass: 'bg-slate-800', title: 'Trio de Canetas Corporativas Gravadas', description: 'Diversas cores e modelos personalizados para empresas.', image: 'WhatsApp Image 2026-11-23 at 10.51.42 PM (2).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Multifunção', badgeClass: 'bg-blue-800', title: 'Caneta com Suporte de Celular Personalizada', description: 'Brinde funcional ideal para escritórios e eventos.', image: 'WhatsApp Image 2026-11-23 at 10.51.43 PM.jpeg' },
+                    { category: 'festas-corporativo', badge: 'Caneta Luxo', badgeClass: 'bg-amber-700', title: 'Caneta Executiva Branca Dourada no Estojo', description: 'Apresentada em estojo rígido para formaturas e diretoria.', image: 'WhatsApp Image 2026-11-23 at 11.14.35 PM (2).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Caneta Preta', badgeClass: 'bg-slate-900', title: 'Caneta Executiva Preta Ronaldo B.', description: 'Gravação a laser de alta precisão em metal preto.', image: 'WhatsApp Image 2026-11-23 at 11.14.38 PM (1).jpeg' },
+                    { category: 'festas-corporativo', badge: 'Bastidores Laser', badgeClass: 'bg-slate-800', title: 'Bastidores Software LaserGRBL Caneta Executiva', description: 'Configuração de precisão antes da gravação a laser.', image: 'WhatsApp Image 2026-11-23 at 11.14.36 PM.jpeg' },
+                    { category: 'festas-corporativo', badge: 'Turma & Eventos', badgeClass: 'bg-blue-900', title: 'Caneta Personalizada com Tag Gerente de Loja', description: 'Lembrança de encerramento de curso embalada.', image: 'WhatsApp Image 2026-11-23 at 11.12.05 PM.jpeg' },
+                    { category: 'festas-corporativo', badge: 'Vídeo 15 Anos', badgeClass: 'bg-pink-700', title: 'Kit Festa 15 Anos Chinelos & Sacolinhas (Vídeo)', description: 'Produção completa para debutantes.', video: 'WhatsApp Video 2026-11-23 at 10.54.39 PM.mp4' },
+                    { category: 'festas-corporativo', badge: 'Vídeo Suculentas', badgeClass: 'bg-purple-700', title: 'Mini Suculentas & Bloquinhos BTS (Vídeo)', description: 'Apresentação das lembrancinhas na escada da loja.', video: 'WhatsApp Video 2026-11-23 at 10.51.48 PM.mp4' },
+                    { category: 'festas-corporativo', badge: 'Vídeo Calendário', badgeClass: 'bg-sky-700', title: 'Ímãs de Geladeira com Calendário 2027 (Vídeo)', description: 'Lembrancinha Patrulha Canina Frederico 2 anos.', video: 'WhatsApp Video 2026-11-23 at 10.10.37 PM.mp4' },
+                    { category: 'festas-corporativo', badge: 'Vídeo Família', badgeClass: 'bg-amber-800', title: 'Canecas Encontro da Família Brüning (Vídeo)', description: 'Produção em quantidade para eventos de família.', video: 'WhatsApp Video 2026-11-23 at 10.37.53 PM.mp4' },
+                    { category: 'festas-corporativo', badge: 'Vídeo Ótica', badgeClass: 'bg-slate-800', title: 'Caixinha & Vale-Presente Ótica Lumina (Vídeo)', description: 'Papelaria corporativa com laço de cetim.', video: 'WhatsApp Video 2026-11-23 at 10.37.08 PM.mp4' },
+                    { category: 'festas-corporativo', badge: 'Vídeo Canetas', badgeClass: 'bg-blue-900', title: 'Kit Caneta + Marca-Páginas Gerente de Loja (Vídeo)', description: 'Lembranças embaladas individualmente com laço azul.', video: 'WhatsApp Video 2026-11-23 at 11.12.04 PM.mp4' },
+                    { category: 'festas-corporativo', badge: 'Vídeo Crachás', badgeClass: 'bg-emerald-800', title: 'Crachás em PVC & Cordões Personalizados (Vídeo)', description: 'Identificação funcional frente e verso.', video: 'WhatsApp Video 2026-11-23 at 11.20.41 PM (1).mp4' }
+                ],
 
-                            noteIdx = (noteIdx + 1) % notes.length;
-                            this.musicInterval = setTimeout(playNextNote, current.d * 1000 + 50);
-                        };
-                        playNextNote();
-                    } catch (e) {
-                        console.log('Audio Context Error', e);
+                get filteredCatalog() {
+                    let list = this.catalogItems;
+                    if (this.categoryFilter === 'apenas-fotos') {
+                        list = list.filter(i => !i.video);
+                    } else if (this.categoryFilter === 'apenas-videos') {
+                        list = list.filter(i => Boolean(i.video));
+                    } else if (this.categoryFilter !== 'todos') {
+                        list = list.filter(i => i.category === this.categoryFilter);
                     }
-                },
 
-                stopMusic() {
-                    this.isMusicPlaying = false;
-                    if (this.musicInterval) {
-                        clearTimeout(this.musicInterval);
+                    if (this.searchQuery.trim() !== '') {
+                        const q = this.searchQuery.toLowerCase();
+                        list = list.filter(i => 
+                            i.title.toLowerCase().includes(q) || 
+                            i.description.toLowerCase().includes(q)
+                        );
                     }
+                    return list;
                 },
 
                 nextSlide() {
                     this.activeSlide = (this.activeSlide + 1) % this.slides.length;
                 },
-
                 prevSlide() {
                     this.activeSlide = (this.activeSlide - 1 + this.slides.length) % this.slides.length;
-                },
-
-                startCarousel() {
-                    setInterval(() => this.nextSlide(), 5000);
-                },
-
-                handleVideoClick(event) {
-                    if (!this.isMusicPlaying) {
-                        this.startMusic();
-                    }
                 },
 
                 getWhatsAppLink(text) {
                     return `https://wa.me/${this.phoneWhatsApp}?text=${encodeURIComponent(text)}`;
                 },
 
-                sendNatalSimulatedBudget() {
-                    let msg = `*Pedido Especial de Natal - Studio CZ*\n\n`;
-                    msg += `• *Para:* ${this.simTarget}\n`;
-                    msg += `• *Item Desejado:* ${this.simProduct}\n`;
-                    if (this.simDetails.trim() !== '') {
-                        msg += `• *Personalização:* ${this.simDetails}\n`;
-                    }
-                    msg += `\n*Vim pelo site e quero confirmar prazo de entrega/retirada em Santiago RS! 🎄*`;
-                    window.open(this.getWhatsAppLink(msg), '_blank');
+                getCustomSimulatorLink() {
+                    const msg = `Orçamento Personalizado - Studio CZ\n\n• Para: ${this.simTarget}\n• Produto: ${this.simProduct}\n• Detalhes: ${this.simDetails || 'A combinar no atendimento'}`;
+                    return this.getWhatsAppLink(msg);
                 },
 
                 updateCountdown() {
                     const now = new Date();
-                    let christmasDate = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
-                    if (now > christmasDate) christmasDate = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
-                    const diff = christmasDate - now;
-
-                    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-                    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                    const m = Math.floor((diff / (1000 * 60)) % 60);
-                    const s = Math.floor((diff / 1000) % 60);
-
-                    this.countdown.days = d < 10 ? '0' + d : d;
-                    this.countdown.hours = h < 10 ? '0' + h : h;
-                    this.countdown.minutes = m < 10 ? '0' + m : m;
-                    this.countdown.seconds = s < 10 ? '0' + s : s;
+                    let targetYear = now.getFullYear();
+                    let christmas = new Date(targetYear, 11, 25, 0, 0, 0);
+                    if (now > christmas) christmas = new Date(targetYear + 1, 11, 25, 0, 0, 0);
+                    const diff = christmas - now;
+                    this.countdown.days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                    this.countdown.hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                    this.countdown.minutes = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+                    this.countdown.seconds = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
                 },
 
-                get isOpenNow() {
-                    const now = new Date();
-                    const day = now.getDay();
-                    const minutes = now.getHours() * 60 + now.getMinutes();
-                    if (day >= 1 && day <= 5) return (minutes >= 510 && minutes <= 720) || (minutes >= 810 && minutes <= 1080);
-                    if (day === 6) return (minutes >= 510 && minutes <= 720) || (minutes >= 810 && minutes <= 1020);
-                    return false;
+                switchMelody() {
+                    this.currentMelody = (this.currentMelody === 'jingle') ? 'silent' : 'jingle';
+                    if (this.isMusicPlaying) {
+                        this.stopAudioEngine();
+                        this.startAudioEngine();
+                    }
+                },
+
+                stopAudioEngine() {
+                    if (this.musicInterval) {
+                        clearInterval(this.musicInterval);
+                        this.musicInterval = null;
+                    }
+                    if (this.audioCtx) {
+                        this.audioCtx.close().catch(() => {});
+                        this.audioCtx = null;
+                    }
+                },
+
+                removeAutoplayUnlockListeners() {
+                    if (!this.unlockHandlerBound) return;
+                    ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach(evt => {
+                        window.removeEventListener(evt, this.unlockHandlerBound, true);
+                    });
+                    this.unlockHandlerBound = null;
+                },
+
+                setupAutoplayUnlockListeners() {
+                    if (this.unlockHandlerBound) return;
+                    this.unlockHandlerBound = () => {
+                        if (this.userPausedManually) {
+                            this.removeAutoplayUnlockListeners();
+                            return;
+                        }
+                        if (!this.audioCtx) {
+                            this.startAudioEngine();
+                        } else if (this.audioCtx.state === 'suspended') {
+                            this.audioCtx.resume().catch(() => {});
+                        }
+                        if (this.audioCtx && this.audioCtx.state === 'running') {
+                            this.isMusicPlaying = true;
+                            this.removeAutoplayUnlockListeners();
+                            this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                        }
+                    };
+                    ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach(evt => {
+                        window.addEventListener(evt, this.unlockHandlerBound, { capture: true, passive: true });
+                    });
+                },
+
+                startAudioEngine() {
+                    try {
+                        const AudioContext = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioContext) return false;
+
+                        if (!this.audioCtx || this.audioCtx.state === 'closed') {
+                            this.audioCtx = new AudioContext();
+                        }
+                        if (this.audioCtx.state === 'suspended') {
+                            this.audioCtx.resume().catch(() => {});
+                        }
+
+                        if (this.musicInterval) {
+                            clearInterval(this.musicInterval);
+                            this.musicInterval = null;
+                        }
+
+                        // Melodias natalinas sintetizadas (Jingle Bells & Noite Feliz)
+                        const jingleNotes = [
+                            659.25, 659.25, 659.25, 0,
+                            659.25, 659.25, 659.25, 0,
+                            659.25, 783.99, 523.25, 587.33, 659.25, 0, 0,
+                            698.46, 698.46, 698.46, 698.46,
+                            698.46, 659.25, 659.25, 659.25,
+                            659.25, 587.33, 587.33, 659.25, 587.33, 0, 783.99, 0
+                        ];
+                        const silentNightNotes = [
+                            392.00, 440.00, 392.00, 329.63, 0,
+                            392.00, 440.00, 392.00, 329.63, 0,
+                            587.33, 587.33, 493.88, 0,
+                            523.25, 523.25, 392.00, 0,
+                            440.00, 440.00, 523.25, 493.88, 440.00, 392.00, 440.00, 392.00, 329.63, 0
+                        ];
+
+                        let step = 0;
+                        this.musicInterval = setInterval(() => {
+                            if (!this.audioCtx || this.userPausedManually) return;
+                            if (this.audioCtx.state === 'suspended') {
+                                this.audioCtx.resume().catch(() => {});
+                                return;
+                            }
+                            if (!this.isMusicPlaying) {
+                                this.isMusicPlaying = true;
+                                this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                            }
+                            const sequence = (this.currentMelody === 'jingle') ? jingleNotes : silentNightNotes;
+                            const freq = sequence[step % sequence.length];
+                            if (freq > 0) {
+                                const osc = this.audioCtx.createOscillator();
+                                const gain = this.audioCtx.createGain();
+                                osc.type = 'triangle';
+                                osc.frequency.setValueAtTime(freq, this.audioCtx.currentTime);
+                                const vol = parseFloat(this.musicVolume) || 0.06;
+                                gain.gain.setValueAtTime(vol, this.audioCtx.currentTime);
+                                gain.gain.exponentialRampToValueAtTime(0.0001, this.audioCtx.currentTime + 0.36);
+                                osc.connect(gain);
+                                gain.connect(this.audioCtx.destination);
+                                osc.start();
+                                osc.stop(this.audioCtx.currentTime + 0.37);
+                            }
+                            step++;
+                        }, 380);
+
+                        this.isMusicPlaying = true;
+                        if (this.audioCtx.state === 'running') {
+                            this.removeAutoplayUnlockListeners();
+                        } else {
+                            this.setupAutoplayUnlockListeners();
+                        }
+                        return true;
+                    } catch (e) {
+                        this.isMusicPlaying = false;
+                        this.setupAutoplayUnlockListeners();
+                        return false;
+                    }
+                },
+
+                toggleChristmasMusic() {
+                    if (this.isMusicPlaying) {
+                        this.userPausedManually = true;
+                        this.removeAutoplayUnlockListeners();
+                        this.stopAudioEngine();
+                        this.isMusicPlaying = false;
+                    } else {
+                        this.userPausedManually = false;
+                        this.startAudioEngine();
+                    }
+                    this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                },
+
+                init() {
+                    this.updateCountdown();
+                    setInterval(() => this.updateCountdown(), 1000);
+
+                    // Tenta iniciar a trilha de Natal automaticamente ao abrir o site
+                    this.startAudioEngine();
+                    window.addEventListener('load', () => {
+                        if (!this.userPausedManually && (!this.audioCtx || this.audioCtx.state !== 'running')) {
+                            this.startAudioEngine();
+                        }
+                    }, { once: true });
+
+                    this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
                 }
             }));
         });
