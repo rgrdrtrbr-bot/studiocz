@@ -302,8 +302,9 @@
                                loop muted playsinline preload="metadata"
                                :poster="createPosterDataUri('Tour Canecas Studio CZ', '#0F172A')"
                                :src="getMediaUrl('WhatsApp Video 2026-11-23 at 10.37.48 PM.mp4', true)"
-                               @mouseenter="$el.play()"
-                               @mouseleave="$el.pause()"
+                               @mouseenter="safePlayVideo($el)"
+                               @mouseleave="safePauseVideo($el)"
+                               @error="handleVideoFallback($event, 'Tour Canecas Studio CZ', '#0F172A')"
                                @click="openModal({ type: 'video', src: getMediaUrl('WhatsApp Video 2026-11-23 at 10.37.48 PM.mp4'), title: 'Tour pelas Canecas de Natal & Casal', description: 'Canecas com tampa de Papai Noel, alça de bambu, modelos de casal que se encaixam, mágicas e emojis 3D.' })">
                         </video>
                         <div class="absolute top-5 left-5 bg-slate-950/85 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-natal-goldLight border border-natal-gold/40 flex items-center gap-1">
@@ -341,8 +342,9 @@
                                loop muted playsinline preload="metadata"
                                :poster="createPosterDataUri('Brindes Corporativos Studio CZ', '#064E3B')"
                                :src="getMediaUrl('WhatsApp Video 2026-11-23 at 11.20.41 PM.mp4', true)"
-                               @mouseenter="$el.play()"
-                               @mouseleave="$el.pause()"
+                               @mouseenter="safePlayVideo($el)"
+                               @mouseleave="safePauseVideo($el)"
+                               @error="handleVideoFallback($event, 'Brindes Corporativos Studio CZ', '#064E3B')"
                                @click="openModal({ type: 'video', src: getMediaUrl('WhatsApp Video 2026-11-23 at 11.20.41 PM.mp4'), title: 'Brindes Corporativos Embalados', description: 'Produção em escala de copos térmicos gravados a laser, embalados individualmente com laço para empresas.' })">
                         </video>
                         <div class="absolute top-5 left-5 bg-slate-950/85 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-natal-goldLight border border-natal-gold/40 flex items-center gap-1">
@@ -430,8 +432,9 @@
                                                    muted loop playsinline preload="metadata"
                                                    :poster="createPosterDataUri(vItem.title, '#7F1D1D')"
                                                    :src="getMediaUrl(vItem.video, true)"
-                                                   @mouseenter="$el.play()"
-                                                   @mouseleave="$el.pause()">
+                                                   @mouseenter="safePlayVideo($el)"
+                                                   @mouseleave="safePauseVideo($el)"
+                                                   @error="handleVideoFallback($event, vItem.title, '#7F1D1D')">
                                             </video>
                                         </template>
                                         <template x-if="!vItem.video">
@@ -475,8 +478,9 @@
                                     <video class="w-full h-full object-contain rounded-2xl" loop muted playsinline preload="metadata"
                                            :poster="createPosterDataUri(slide.title, '#7F1D1D')"
                                            :src="getMediaUrl(slide.video, true)"
-                                           @mouseenter="$el.play()"
-                                           @mouseleave="$el.pause()">
+                                           @mouseenter="safePlayVideo($el)"
+                                           @mouseleave="safePauseVideo($el)"
+                                           @error="handleVideoFallback($event, slide.title, '#7F1D1D')">
                                     </video>
                                 </template>
                                 <template x-if="!slide.video">
@@ -601,8 +605,9 @@
                                            loop muted playsinline preload="metadata"
                                            :poster="createPosterDataUri(item.title, '#7F1D1D')"
                                            :src="getMediaUrl(item.video, true)"
-                                           @mouseenter="$el.play()"
-                                           @mouseleave="$el.pause()">
+                                           @mouseenter="safePlayVideo($el)"
+                                           @mouseleave="safePauseVideo($el)"
+                                           @error="handleVideoFallback($event, item.title, '#7F1D1D')">
                                     </video>
                                 </template>
                                 <!-- Renderiza Foto Real -->
@@ -827,7 +832,9 @@
 
             <div class="bg-black flex items-center justify-center h-[55vh] sm:h-[65vh] p-4">
                 <template x-if="modalData.type === 'video'">
-                    <video :src="modalData.src" controls autoplay class="w-full h-full object-contain rounded-2xl"></video>
+                    <video :src="modalData.src" controls playsinline class="w-full h-full object-contain rounded-2xl"
+                           @loadedmetadata="safePlayVideo($el)"
+                           @error="handleVideoFallback($event, modalData.title, '#7F1D1D')"></video>
                 </template>
                 <template x-if="modalData.type === 'image'">
                     <img :src="modalData.src" 
@@ -862,6 +869,7 @@
 
                 // Modal Lightbox
                 modalOpen: false,
+                modalData: { type: 'image', src: '', title: '', description: '' },
                 // Áudio Natalino (Web Audio API com Autoplay + Desbloqueio na 1ª Interação)
                 isMusicPlaying: false,
                 userPausedManually: false,
@@ -906,6 +914,34 @@
                 handleImageFallback(event, title) {
                     event.target.onerror = null;
                     event.target.src = this.createPosterDataUri(title, '#991B1B');
+                },
+
+                handleVideoFallback(event, title, bgHex = '#7F1D1D') {
+                    const videoEl = event.target;
+                    if (!videoEl || videoEl.dataset.fallbackApplied) return;
+                    videoEl.dataset.fallbackApplied = 'true';
+                    const img = document.createElement('img');
+                    img.src = this.createPosterDataUri(title, bgHex);
+                    img.alt = title || 'Vídeo Studio CZ';
+                    img.className = videoEl.className;
+                    videoEl.replaceWith(img);
+                },
+
+                safePlayVideo(videoEl) {
+                    if (!videoEl || typeof videoEl.play !== 'function' || videoEl.dataset.fallbackApplied) return;
+                    try {
+                        const playPromise = videoEl.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => {});
+                        }
+                    } catch (e) {}
+                },
+
+                safePauseVideo(videoEl) {
+                    if (!videoEl || typeof videoEl.pause !== 'function') return;
+                    try {
+                        videoEl.pause();
+                    } catch (e) {}
                 },
 
                 openModal(data) {
@@ -1317,6 +1353,13 @@
                     this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
                 }
             }));
+        });
+
+        // Evita rejeições não tratadas de mídia em ambientes de preview sem arquivos locais
+        window.addEventListener('unhandledrejection', (event) => {
+            if (event.reason && (event.reason.name === 'NotSupportedError' || event.reason.name === 'AbortError')) {
+                event.preventDefault();
+            }
         });
     </script>
 </body>
